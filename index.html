@@ -201,9 +201,9 @@
         <div class="win98-titlebar">
           <div class="flex items-center gap-1.5">
             <span>🔥</span>
-            <span>MEME.EXE — 真真假假大解密</span>
+            <span class="truncate">MEME.EXE — 職場版：真真假假大解密</span>
           </div>
-          <div class="flex items-center gap-1">
+          <div class="flex items-center gap-1 shrink-0">
             <span class="win98-ctrl-btn">_</span>
             <span class="win98-ctrl-btn">✕</span>
           </div>
@@ -212,7 +212,7 @@
           <img
             id="hero-cover-img"
             src="barbie.jpg"
-            alt="真真假假大解密 燒公文芭比封面"
+            alt="職場版：真真假假大解密 封面"
             style="width:100%; display:block; border:3px solid #111111;"
             class="bg-white"
             onerror="this.onerror=null; this.src='https://placehold.co/800x800/FF1493/FFE600?text=%E8%AB%8B%E5%B0%87%E5%B0%81%E9%9D%A2%E5%9C%96%E5%AD%98%E7%82%BA+barbie.jpg+%E4%B8%A6%E6%94%BE%E5%90%8C%E8%B3%87%E6%96%99%E5%A4%BE';"
@@ -234,7 +234,7 @@
           <div class="border-2 border-[#111111] bg-[#FFFBEB] px-3.5 py-2.5 text-left flex items-center gap-2.5">
             <span class="text-xl shrink-0">🤔</span>
             <p class="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
-              共 5 關職場回憶考驗！每關依照提示勾選你認為「是真的」選項，盲猜鎖定後於最後一頁統一揭曉真相與各關全對名單。
+              共 5 關職場回憶考驗！每關不限勾選數量（可自由單選或複選），把你認為「是真的」選項都勾起來，盲猜鎖定後於最後一頁統一揭曉真相與各關有答對名單！
             </p>
           </div>
 
@@ -254,7 +254,7 @@
               type="button"
               class="meme-btn-secondary inline-flex items-center gap-1.5 text-xs py-2 px-3.5 cursor-pointer"
             >
-              <span>👀 直接看揭曉結果</span>
+              <span>👀 直接看揭曉結果（密碼 8888）</span>
               <span id="intro-participant-count" class="font-mono-code bg-[#0055FF] text-white px-1.5 py-0.5 text-[11px]">0人</span>
             </button>
           </div>
@@ -300,7 +300,7 @@
         </div>
 
         <div class="p-4 sm:p-5 bg-white">
-          <!-- 關卡標題與應選提示 -->
+          <!-- 關卡標題（完全不劇透幾真幾假） -->
           <div class="flex items-center gap-3 p-3 mb-4 bg-[#FFFBEB] border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
             <div class="w-12 h-12 shrink-0 bg-[#FFE600] border-2 border-[#111111] flex flex-col items-center justify-center font-impact text-lg leading-none rotate-[-3deg]">
               <span>???</span>
@@ -311,12 +311,12 @@
                 <h2 id="stage-category" class="text-base sm:text-lg font-black text-[#111111] leading-snug">
                   第 1 關：荒謬事蹟
                 </h2>
-                <span id="stage-rule-badge" class="font-mono-code text-[11px] font-black bg-[#FF2A55] text-white px-2 py-0.5 border border-[#111111]">
-                  1真2假 · 需選 1 個
+                <span class="font-mono-code text-[11px] font-black bg-[#0055FF] text-white px-2 py-0.5 border border-[#111111]">
+                  自由複選 · 不限數量
                 </span>
               </div>
-              <p id="stage-instruction" class="text-xs font-bold text-[#0055FF] mt-1">
-                請勾選 1 個你認為「是真的」選項
+              <p class="text-xs font-bold text-[#0055FF] mt-1">
+                請勾選你認為「是真的」選項（可選 1 個或多個）
               </p>
             </div>
           </div>
@@ -367,7 +367,7 @@
               輸入暱稱送出盲猜
             </h2>
             <p class="text-xs font-bold text-[#4B5563] mt-1">
-              鎖定紀錄後立刻同步至雲端並公布真相與各關全對名單！
+              鎖定紀錄後立刻同步至雲端並公布真相與各關有答對名單！
             </p>
           </div>
 
@@ -393,7 +393,7 @@
               type="button"
               class="meme-btn-primary w-full py-3.5 px-6 text-base flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>🔒 鎖定盲猜並揭曉真相</span>
+              <span>🔒 送出答案並揭曉真相</span>
             </button>
 
             <button
@@ -408,7 +408,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. 最終揭曉畫面（僅顯示正確答案與全對名單） ==================== -->
+    <!-- ==================== 4. 最終揭曉畫面（僅顯示正確答案與本關有答對名單） ==================== -->
     <section id="screen-result" class="hidden animate-screen space-y-4">
       <!-- 橫幅標題 -->
       <div class="meme-window">
@@ -425,7 +425,7 @@
             MISSION PASSED! +RESPECT
           </div>
           <div class="mt-2 inline-block px-3.5 py-1 bg-white text-[#111111] border-2 border-[#FFE600] text-sm sm:text-base font-black">
-            真相公布 ＆ 各關全對名單
+            真相公布 ＆ 各關有答對名單
           </div>
         </div>
 
@@ -434,7 +434,7 @@
           <div class="flex items-center gap-2 min-w-0">
             <span id="cloud-status-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-[#00E676] border border-[#111111] shrink-0 animate-pulse"></span>
             <span id="cloud-sync-status" class="font-bold text-[#111111] truncate">
-              雲端即時連線中（累積 0 人已送出）
+              🟢 雲端即時連線中（累積 0 人已送出）
             </span>
           </div>
           <button
@@ -447,7 +447,7 @@
         </div>
       </div>
 
-      <!-- 5 關正確答案與各關全對人員名單 -->
+      <!-- 5 關正確答案與各關有答對人員名單 -->
       <div id="truth-reveal-list" class="space-y-4">
         <!-- JS 動態生成 -->
       </div>
@@ -558,33 +558,31 @@
 
   <script>
     // Firebase Realtime Database 專屬雲端連線網址
-    const FIREBASE_DB_URL = "https://huangsan888-35c51-default-rtdb.firebaseio.com";
+    const FIREBASE_DB_URL = "https://byebyewda-default-rtdb.asia-southeast1.firebasedatabase.app";
     const CLOUD_ENDPOINT = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/submissions.json`;
 
-    const LOCAL_FALLBACK_KEY = "farewell_meme_cloud_backup_v2";
+    const LOCAL_FALLBACK_KEY = "farewell_meme_cloud_backup_v3";
     const ADMIN_PASSCODE = "8888";
 
-    // 定稿 5 關題庫（公務部門非編制人員：政策宣導、網站採購及移工華語學習）
+    // 完整 5 關定稿題庫（業務背景：公務部門非編制人員，負責政策宣導、網站採購及移工華語學習）
     const QUIZ_STAGES = [
       {
         id: "stage_1",
         category: "第 1 關：荒謬事蹟",
-        hint: "1真2假",
-        requiredCount: 1,
         options: [
           {
             id: "s1_a",
-            text: "曾經在重要長官簡報現場，把簡報檔開成自己的追劇清單，全場安靜三秒。",
-            isTrue: false
-          },
-          {
-            id: "s1_b",
-            text: "曾經為了趕政策宣導品發包，半夜夢到自己在核對採購規格書與驗收單，醒來發現手還在做蓋章動作。",
+            text: "為了確認政策宣導品品質，親自試穿／試用各種奇葩贈品，還曾在辦公室測試防蚊液與反光背心效果。",
             isTrue: true
           },
           {
+            id: "s1_b",
+            text: "曾在視訊會議忘記關麥克風，對著全署長官大唱〈三天三夜〉整整兩分鐘。",
+            isTrue: false
+          },
+          {
             id: "s1_c",
-            text: "曾經把移工華語教材的錄音檔誤植成重金屬搖滾樂，差點全網公開上線。",
+            text: "誤把首長致詞稿存成亂碼，當場在台上用台語即興翻譯撐完 15 分鐘。",
             isTrue: false
           }
         ]
@@ -592,45 +590,41 @@
       {
         id: "stage_2",
         category: "第 2 關：為了使命必達的日常",
-        hint: "2真1假",
-        requiredCount: 2,
         options: [
           {
             id: "s2_a",
-            text: "為了確認網站採購案的無障礙與跨瀏覽器相容性，曾同時開了五種不同瀏覽器加三支手機逐頁截圖比對到深夜。",
+            text: "網站採購驗收前夕發現廠商漏改細節，半夜還在跟工程師線上逐頁核對截圖到凌晨兩點。",
             isTrue: true
           },
           {
             id: "s2_b",
-            text: "為了讓政策宣導影片更有流量，曾親自穿布偶裝去夜市發傳單跳洗腦舞。",
-            isTrue: false
+            text: "為了推廣移工華語學習課程，週末親自跑遍火車站周邊與工業區發傳單、用比手畫腳加翻譯軟體溝通。",
+            isTrue: true
           },
           {
             id: "s2_c",
-            text: "面對臨時加碼的跨語系華語學習宣導需求，在極短時間內協調翻譯、設計與系統商同步趕工，硬是準時上線。",
-            isTrue: true
+            text: "為了趕在期限內送出公文，曾借用同事的電動滑板車在辦公大樓走廊飆速送件。",
+            isTrue: false
           }
         ]
       },
       {
         id: "stage_3",
         category: "第 3 關：這些年遇到的奇葩插曲",
-        hint: "2真1假",
-        requiredCount: 2,
         options: [
           {
             id: "s3_a",
-            text: "曾接到民眾來電認真詢問，政策宣導海報上的吉祥物能不能介紹給他當相親對象。",
+            text: "接過民眾打來政策專線，結果從頭到尾只是想找人聊天抱怨家裡寵物挑食，聊了快半小時。",
             isTrue: true
           },
           {
             id: "s3_b",
-            text: "網站採購驗收前夕，廠商突然失聯，最後發現對方跑去深山閉關修行沒帶手機。",
+            text: "辦活動遇到突發大雨，臨時把宣導立牌和紙箱改造成擋雨神器，狼狽卻順利完成任務。",
             isTrue: true
           },
           {
             id: "s3_c",
-            text: "曾有移工學員因為華語課學得太好，寫了一封文言文情書寄到辦公室指名要給承辦人。",
+            text: "網站上線當天突然被國外駭客入侵，首頁被換成一隻跳舞的迷因貓咪。",
             isTrue: false
           }
         ]
@@ -638,22 +632,20 @@
       {
         id: "stage_4",
         category: "第 4 關：最印象深刻的「震撼教育」",
-        hint: "3真0假",
-        requiredCount: 3,
         options: [
           {
             id: "s4_a",
-            text: "剛接手網站採購時，前手留下的交接資料只有一張寫著「帳號密碼問廠商」的便利貼。",
+            text: "剛接手採購案時對政府採購法規一知半解，第一次面對密密麻麻的契約條文與驗收程序感到無比震撼。",
             isTrue: true
           },
           {
             id: "s4_b",
-            text: "活動前一天晚上臨時被通知主視覺大改，連夜改稿改到看見日出直接進辦公室上班。",
+            text: "活動前一天臨時接到長官指示要大改視覺與流程，連夜協調廠商重印海報、重新排演到最後一刻。",
             isTrue: true
           },
           {
             id: "s4_c",
-            text: "在非編制人員的身分下，同時扛起政策宣導、網站採購與移工華語學習三條業務線，練就一身通靈與救火神功。",
+            text: "深刻體會公部門跨單位協調的藝術，學會如何在層層簽核與突發狀況中保持微笑與冷靜。",
             isTrue: true
           }
         ]
@@ -661,22 +653,20 @@
       {
         id: "stage_5",
         category: "第 5 關：真正的離職原因大解密",
-        hint: "1真2假",
-        requiredCount: 1,
         options: [
           {
             id: "s5_a",
-            text: "中了樂透頭獎，決定低調環遊世界當全職貓奴。",
-            isTrue: false
-          },
-          {
-            id: "s5_b",
-            text: "在這裡累積了滿滿的實戰經驗與神隊友回憶，決定華麗轉身邁向人生下一階段的新挑戰！",
+            text: "在這裡累積了滿滿實戰經驗與珍貴回憶，決定踏出舒適圈迎接人生下一階段的新挑戰！",
             isTrue: true
           },
           {
+            id: "s5_b",
+            text: "其實中了樂透頭獎，準備低調環遊世界當全職貓奴。",
+            isTrue: false
+          },
+          {
             id: "s5_c",
-            text: "被神秘跨國企業高薪挖角去火星負責星際華語教學計畫。",
+            text: "決定轉行去擺攤賣雞排，而且已經想好店名叫做「公文炸裂」。",
             isTrue: false
           }
         ]
@@ -747,8 +737,6 @@
     const progressBar = document.getElementById("progress-bar");
     const stageJumperPills = document.getElementById("stage-jumper-pills");
     const stageCategory = document.getElementById("stage-category");
-    const stageRuleBadge = document.getElementById("stage-rule-badge");
-    const stageInstruction = document.getElementById("stage-instruction");
     const optionsContainer = document.getElementById("options-container");
     const btnPrevStage = document.getElementById("btn-prev-stage");
     const btnNextStage = document.getElementById("btn-next-stage");
@@ -775,7 +763,7 @@
           cloudStatusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-[#FF2A55] border border-[#111111] shrink-0";
         }
         if (cloudSyncStatus) {
-          cloudSyncStatus.textContent = `離線暫存模式（目前累積 ${participantEntries.length} 人）`;
+          cloudSyncStatus.textContent = `🔴 離線暫存模式（目前累積 ${participantEntries.length} 人）`;
         }
       } else {
         localModeBanner.classList.add("hidden");
@@ -783,7 +771,7 @@
           cloudStatusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-[#00E676] border border-[#111111] shrink-0 animate-pulse";
         }
         if (cloudSyncStatus) {
-          cloudSyncStatus.textContent = `雲端即時連線中（累積 ${participantEntries.length} 人已送出）`;
+          cloudSyncStatus.textContent = `🟢 雲端即時連線中（累積 ${participantEntries.length} 人已送出）`;
         }
       }
     }
@@ -875,15 +863,15 @@
       QUIZ_STAGES.forEach((stg, idx) => {
         const isCurrent = idx === state.currentStageIndex;
         const selectedCount = state.stageSelections[idx].length;
-        const isComplete = selectedCount === stg.requiredCount;
+        const hasSelection = selectedCount > 0;
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = isCurrent
           ? "py-1 px-1 bg-[#FFE600] border-2 border-[#111111] shadow-[2px_2px_0_#111111] text-[#111111] font-mono-code font-black text-[11px] cursor-pointer"
-          : isComplete
+          : hasSelection
             ? "py-1 px-1 bg-[#ECFDF5] border-2 border-[#111111] text-[#111111] font-mono-code font-bold text-[11px] cursor-pointer"
             : "py-1 px-1 bg-white border-2 border-[#111111] hover:bg-[#F3F4F6] text-[#111111] font-mono-code font-bold text-[11px] cursor-pointer";
-        pill.textContent = `Q${idx + 1}(${selectedCount}/${stg.requiredCount})`;
+        pill.textContent = `Q${idx + 1}(已選${selectedCount})`;
         pill.addEventListener("click", () => {
           state.currentStageIndex = idx;
           renderStage();
@@ -902,10 +890,6 @@
       renderStageJumperPills();
 
       stageCategory.textContent = stage.category;
-      stageRuleBadge.textContent = `${stage.hint} · 需選 ${stage.requiredCount} 個`;
-      stageInstruction.textContent = stage.requiredCount === 3
-        ? "請勾選 3 個（全選）你認為「是真的」選項"
-        : `請勾選 ${stage.requiredCount} 個你認為「是真的」選項`;
 
       if (state.currentStageIndex === 0) {
         btnPrevStage.classList.add("opacity-40", "pointer-events-none");
@@ -940,7 +924,7 @@
               </p>
               <div class="mt-2.5 flex items-center justify-between">
                 <span class="option-status-pill inline-flex items-center gap-1.5 text-xs font-black px-2.5 py-0.5 border-2 border-[#111111] ${isSelected ? "bg-[#0055FF] text-white" : "bg-[#F3F4F6] text-[#4B5563]"}">
-                  ${isSelected ? "☑ 已選為真實" : "☐ 點選為真實"}
+                  ${isSelected ? "☑ 已勾選為真實" : "☐ 點選為真實"}
                 </span>
               </div>
             </div>
@@ -952,23 +936,15 @@
       });
     }
 
+    // 自由複選：不限制勾選數量，點擊切換選取/取消
     function toggleOption(optionId) {
-      const stage = QUIZ_STAGES[state.currentStageIndex];
       const currentArr = state.stageSelections[state.currentStageIndex];
       const existingIdx = currentArr.indexOf(optionId);
 
       if (existingIdx >= 0) {
         currentArr.splice(existingIdx, 1);
       } else {
-        // 若本關只需要選 1 個，自動替換成最新點選的選項，手機操作更直覺
-        if (stage.requiredCount === 1) {
-          state.stageSelections[state.currentStageIndex] = [optionId];
-        } else if (currentArr.length >= stage.requiredCount) {
-          showToast(`⚠️ 本關只需勾選 ${stage.requiredCount} 個真實選項（可先取消其中一個）`);
-          return;
-        } else {
-          currentArr.push(optionId);
-        }
+        currentArr.push(optionId);
       }
 
       renderStage();
@@ -982,10 +958,9 @@
     });
 
     btnNextStage.addEventListener("click", () => {
-      const stage = QUIZ_STAGES[state.currentStageIndex];
       const selectedCount = state.stageSelections[state.currentStageIndex].length;
-      if (selectedCount !== stage.requiredCount) {
-        showToast(`⚠️ 本關需要勾選 ${stage.requiredCount} 個真實選項喔！（目前已選 ${selectedCount} 個）`);
+      if (selectedCount < 1) {
+        showToast("⚠️ 請至少勾選 1 個你認為是真的選項喔！");
         return;
       }
 
@@ -1011,9 +986,9 @@
         const row = document.createElement("div");
         row.className = "flex items-center justify-between py-1 px-2.5 bg-white border border-[#111111]";
         row.innerHTML = `
-          <span class="font-bold text-[#111111]">第 ${sIdx + 1} 關（${stage.hint}）</span>
-          <span class="font-mono-code font-black text-[#0055FF]">
-            選「${chosenLetters.join("、")}」為真
+          <span class="font-bold text-[#111111] truncate pr-2">${escapeHtml(stage.category)}</span>
+          <span class="font-mono-code font-black text-[#0055FF] shrink-0">
+            選「${chosenLetters.length > 0 ? chosenLetters.join("、") : "未選"}」為真
           </span>
         `;
         gateSelectionSummary.appendChild(row);
@@ -1028,9 +1003,9 @@
       switchScreen(screenQuiz);
     });
 
+    // 整理玩家各關勾選答案與各關「是否有答對（勾選中包含至少 1 個真實選項）」
     function evaluateSubmission(selectionsByStage) {
-      const levelResults = [];
-      let totalCorrect = 0;
+      const stageHitResults = [];
       const answers = {};
 
       QUIZ_STAGES.forEach((stage, sIdx) => {
@@ -1038,16 +1013,12 @@
         const chosenSet = new Set(chosenArr);
         answers[`s${sIdx + 1}`] = chosenArr;
 
-        const allRight = stage.options.every(opt => {
-          const picked = chosenSet.has(opt.id);
-          return (picked && opt.isTrue) || (!picked && !opt.isTrue);
-        });
-
-        levelResults.push(allRight);
-        if (allRight) totalCorrect++;
+        // 只要該玩家在這一關勾選的選項中，包含至少 1 個真實選項即算有答對
+        const hasAtLeastOneTrue = stage.options.some(opt => chosenSet.has(opt.id) && opt.isTrue);
+        stageHitResults.push(hasAtLeastOneTrue);
       });
 
-      return { answers, levelResults, totalCorrect };
+      return { answers, stageHitResults };
     }
 
     async function submitAndRevealAll() {
@@ -1058,10 +1029,10 @@
         return;
       }
 
-      // 再次檢查 5 關是否都已依規定數量作答
+      // 確認每關至少勾選 1 個選項
       for (let i = 0; i < QUIZ_STAGES.length; i++) {
-        if (state.stageSelections[i].length !== QUIZ_STAGES[i].requiredCount) {
-          showToast(`⚠️ 第 ${i + 1} 關尚未選滿 ${QUIZ_STAGES[i].requiredCount} 個選項`);
+        if (state.stageSelections[i].length < 1) {
+          showToast(`⚠️ 第 ${i + 1} 關尚未勾選任何選項，請至少勾選 1 個！`);
           state.currentStageIndex = i;
           renderStage();
           switchScreen(screenQuiz);
@@ -1070,13 +1041,12 @@
       }
 
       state.playerName = typedName;
-      const { answers, levelResults, totalCorrect } = evaluateSubmission(state.stageSelections);
+      const { answers, stageHitResults } = evaluateSubmission(state.stageSelections);
 
       const payload = {
         name: typedName,
         answers: answers,
-        levelResults: levelResults,
-        totalCorrect: totalCorrect,
+        stageHitResults: stageHitResults,
         timestamp: Date.now()
       };
 
@@ -1129,13 +1099,14 @@
       truthRevealList.innerHTML = "";
 
       QUIZ_STAGES.forEach((stage, sIdx) => {
+        // 判定規則：只要玩家在這一關勾選的選項中包含至少 1 個真實選項，就列入「本關有答對的人名單」
         const stageWinners = participantEntries.filter(entry => {
-          if (Array.isArray(entry.levelResults)) {
-            return Boolean(entry.levelResults[sIdx]);
-          }
           if (entry.answers && Array.isArray(entry.answers[`s${sIdx + 1}`])) {
             const pickedSet = new Set(entry.answers[`s${sIdx + 1}`]);
-            return stage.options.every(opt => (pickedSet.has(opt.id) && opt.isTrue) || (!pickedSet.has(opt.id) && !opt.isTrue));
+            return stage.options.some(opt => pickedSet.has(opt.id) && opt.isTrue);
+          }
+          if (Array.isArray(entry.stageHitResults)) {
+            return Boolean(entry.stageHitResults[sIdx]);
           }
           return false;
         });
@@ -1178,13 +1149,13 @@
                 ${escapeHtml(w.name)}${isMe ? " (我)" : ""}
               </span>`;
             }).join("")
-          : `<span class="text-xs font-bold text-[#6B7280]">暫無人全對</span>`;
+          : `<span class="text-xs font-bold text-[#6B7280]">本關暫無人答對</span>`;
 
         card.innerHTML = `
           <div class="win98-titlebar">
             <span class="truncate">${escapeHtml(stage.category)}</span>
             <span class="font-mono-code bg-[#FFE600] text-[#111111] px-2 py-0.5 text-[11px] border border-[#111111] shrink-0">
-              ${escapeHtml(stage.hint)}
+              STAGE 0${sIdx + 1}
             </span>
           </div>
 
@@ -1195,7 +1166,7 @@
 
             <div class="bg-[#F3F4F6] border-2 border-[#111111] p-3">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-black text-[#111111]">🏆 本關全對人員名單</span>
+                <span class="text-xs font-black text-[#111111]">✅ 本關有答對的人名單</span>
                 <span class="font-mono-code text-[11px] font-black bg-[#111111] text-[#FFE600] px-2 py-0.5">
                   ${stageWinners.length} 人
                 </span>
