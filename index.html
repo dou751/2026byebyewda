@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>職場版：真真假假大解密 | </title>
+  <title>職場版：真真假假大解密 | MEME.EXE</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Anton, Noto Sans TC, JetBrains Mono -->
@@ -45,7 +45,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Retro Windows 98 / Neo-Brutalist Meme Window */
+    /* 復古 Windows 98 / 新野獸派迷因視窗 */
     .meme-window {
       background: #FFFFFF;
       border: 3px solid #111111;
@@ -87,7 +87,7 @@
       user-select: none;
     }
 
-    /* Hard-Shadow Tactile Meme Buttons */
+    /* 實體硬陰影按鈕 */
     .meme-btn-primary {
       background: var(--meme-yellow);
       color: #111111;
@@ -98,13 +98,18 @@
       transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     }
 
-    .meme-btn-primary:hover {
+    .meme-btn-primary:hover:not(:disabled) {
       background: #FFF04D;
     }
 
-    .meme-btn-primary:active {
+    .meme-btn-primary:active:not(:disabled) {
       transform: translate(3px, 3px);
       box-shadow: 1px 1px 0 #111111;
+    }
+
+    .meme-btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .meme-btn-secondary {
@@ -117,16 +122,16 @@
       transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     }
 
-    .meme-btn-secondary:hover {
+    .meme-btn-secondary:hover:not(:disabled) {
       background: #F3F4F6;
     }
 
-    .meme-btn-secondary:active {
+    .meme-btn-secondary:active:not(:disabled) {
       transform: translate(3px, 3px);
       box-shadow: 1px 1px 0 #111111;
     }
 
-    /* Option Card Styling */
+    /* 選項卡片樣式 */
     .meme-option {
       background: #FFFFFF;
       border: 3px solid #111111;
@@ -172,37 +177,55 @@
 </head>
 <body class="py-4 px-3 sm:py-8 sm:px-4">
 
-  <!-- Background Floating Meme Doodles -->
+  <!-- 背景漂浮迷因塗鴉 -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none opacity-20" aria-hidden="true">
     <span class="font-impact text-4xl text-[#111111] absolute top-6 left-4 rotate-[-14deg]">???</span>
-    <span class="font-impact text-3xl text-[#FF2A55] absolute top-20 right-6 rotate-[12deg]">I dont car</span>
+    <span class="font-impact text-3xl text-[#FF2A55] absolute top-20 right-6 rotate-[12deg]">NO CAP</span>
     <span class="font-mono-code font-black text-2xl text-[#0055FF] absolute bottom-28 left-5 rotate-[8deg]">404_社畜</span>
     <span class="font-impact text-4xl text-[#111111] absolute bottom-12 right-5 rotate-[-10deg]">WTF?!</span>
   </div>
 
-  <!-- Main Container -->
-  <main class="relative z-10 w-full max-w-lg mx-auto">
+  <!-- 主容器 -->
+  <main class="relative z-10 w-full max-w-lg mx-auto space-y-3">
 
-    <!-- ==================== 1. INTRO SCREEN ==================== -->
+    <!-- 離線備援提示列（僅在網路異常無法連線 Firebase 時顯示） -->
+    <div id="local-mode-banner" class="hidden bg-[#FFE600] border-3 border-[#111111] shadow-[4px_4px_0_#111111] px-3 py-2 text-xs font-black text-[#111111] flex items-center justify-between gap-2">
+      <span>⚠️ 網路連線不穩，目前暫時切換為本機暫存模式</span>
+      <span class="font-mono-code bg-[#111111] text-[#FFE600] px-1.5 py-0.5 text-[10px] shrink-0">OFFLINE</span>
+    </div>
+
+    <!-- ==================== 1. 首頁畫面 ==================== -->
     <section id="screen-intro" class="animate-screen space-y-4">
-      <!-- Exact Unmodified Hero Image Card -->
-      <div class="bg-[#FF1493] p-2 border-3 border-[#111111] shadow-[5px_5px_0_#111111]">
-        <img
-          id="hero-cover-img"
-          src="barbie.jpg"
-          alt="真真假假大解密 芭比迷因封面"
-          style="width:100%; display:block; border:3px solid #111111;"
-          class="bg-white"
-          onerror="this.onerror=null; this.src='https://placehold.co/800x800/FF1493/FFE600?text=%E8%AB%8B%E5%B0%87%E5%B0%81%E9%9D%A2%E5%9C%96%E5%91%BD%E5%90%8D%E7%82%BA+barbie.jpg';"
-        />
+      <!-- 首頁芭比迷因封面圖框 -->
+      <div class="meme-window">
+        <div class="win98-titlebar">
+          <div class="flex items-center gap-1.5">
+            <span>🔥</span>
+            <span>MEME.EXE — 真真假假大解密</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="win98-ctrl-btn">_</span>
+            <span class="win98-ctrl-btn">✕</span>
+          </div>
+        </div>
+        <div class="bg-[#FF1493] p-2">
+          <img
+            id="hero-cover-img"
+            src="barbie.jpg"
+            alt="真真假假大解密 燒公文芭比封面"
+            style="width:100%; display:block; border:3px solid #111111;"
+            class="bg-white"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x800/FF1493/FFE600?text=%E8%AB%8B%E5%B0%87%E5%B0%81%E9%9D%A2%E5%9C%96%E5%AD%98%E7%82%BA+barbie.jpg+%E4%B8%A6%E6%94%BE%E5%90%8C%E8%B3%87%E6%96%99%E5%A4%BE';"
+          />
+        </div>
       </div>
 
-      <!-- Concise Rules & Start Window -->
+      <!-- 規則與開始視窗 -->
       <div class="meme-window">
         <div class="win98-titlebar">
           <div class="flex items-center gap-1.5">
             <span>🎮</span>
-            <span>START_GAME</span>
+            <span>START_GAME.EXE</span>
           </div>
           <span class="win98-ctrl-btn">✕</span>
         </div>
@@ -211,20 +234,20 @@
           <div class="border-2 border-[#111111] bg-[#FFFBEB] px-3.5 py-2.5 text-left flex items-center gap-2.5">
             <span class="text-xl shrink-0">🤔</span>
             <p class="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
-              共 5 關，每關真假數量不固定（可能 1 真、2 真、甚至 3 真 0 假），先鎖定答案，最後統一揭曉真相與各關全對名單！
+              共 5 關職場回憶考驗！每關依照提示勾選你認為「是真的」選項，盲猜鎖定後於最後一頁統一揭曉真相與各關全對名單。
             </p>
           </div>
 
-          <!-- Primary CTA Button -->
+          <!-- 開始盲猜主按鈕 -->
           <button
             id="btn-start"
             type="button"
             class="meme-btn-primary w-full py-3.5 px-6 text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>🚀 開始挑戰</span>
+            <span>🚀 開始盲猜挑戰</span>
           </button>
 
-          <!-- Discreet Link to Final Reveal -->
+          <!-- 直接查看揭曉結果（含即時參賽人數） -->
           <div class="flex items-center justify-center pt-0.5">
             <button
               id="btn-peek-results"
@@ -239,31 +262,31 @@
       </div>
     </section>
 
-    <!-- ==================== 2. BLIND QUIZ GAMEPLAY SCREEN ==================== -->
+    <!-- ==================== 2. 盲猜作答畫面 ==================== -->
     <section id="screen-quiz" class="hidden animate-screen">
-      <!-- Top Progress & Quick Stage Jumper -->
+      <!-- 頂部進度與快速切題按鈕 -->
       <div class="mb-3 space-y-2">
         <div class="flex items-center justify-between text-xs font-black">
           <span class="px-2.5 py-1 bg-[#FFE600] border-2 border-[#111111] shadow-[2px_2px_0_#111111]" id="round-counter">
             STAGE 1 / 5
           </span>
           <span class="px-2.5 py-1 bg-[#111111] text-[#FFE600] font-mono-code">
-            🙈 鎖定答案中
+            🙈 盲猜鎖定中
           </span>
         </div>
 
-        <!-- Retro Segmented Progress Bar -->
+        <!-- 進度條 -->
         <div class="w-full h-3.5 bg-white border-2 border-[#111111] p-0.5 shadow-[2px_2px_0_#111111]">
           <div id="progress-bar" class="h-full bg-[#0055FF] transition-all duration-200" style="width: 20%;"></div>
         </div>
 
-        <!-- Stage Jumper Tabs (1-5) -->
+        <!-- 1-5 關快速跳轉鈕 -->
         <div id="stage-jumper-pills" class="grid grid-cols-5 gap-1.5 pt-0.5">
-          <!-- Dynamically injected -->
+          <!-- JS 動態生成 -->
         </div>
       </div>
 
-      <!-- Main Stage Windows 98 Dialog -->
+      <!-- 題目視窗 -->
       <div class="meme-window">
         <div class="win98-titlebar alert">
           <div class="flex items-center gap-1.5 truncate">
@@ -277,28 +300,33 @@
         </div>
 
         <div class="p-4 sm:p-5 bg-white">
-          <!-- Stage Header -->
+          <!-- 關卡標題與應選提示 -->
           <div class="flex items-center gap-3 p-3 mb-4 bg-[#FFFBEB] border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
             <div class="w-12 h-12 shrink-0 bg-[#FFE600] border-2 border-[#111111] flex flex-col items-center justify-center font-impact text-lg leading-none rotate-[-3deg]">
               <span>???</span>
               <span class="text-[10px] font-mono-code font-bold mt-0.5">SUS</span>
             </div>
             <div class="flex-1 min-w-0">
-              <h2 id="stage-category" class="text-base sm:text-lg font-black text-[#111111] leading-snug">
-                第 1 關：荒謬事蹟
-              </h2>
-              <p class="text-xs font-bold text-[#0055FF] mt-0.5">
-                勾選你認為「是真的」選項（可複選 / 可全選 / 可全不選）
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h2 id="stage-category" class="text-base sm:text-lg font-black text-[#111111] leading-snug">
+                  第 1 關：荒謬事蹟
+                </h2>
+                <span id="stage-rule-badge" class="font-mono-code text-[11px] font-black bg-[#FF2A55] text-white px-2 py-0.5 border border-[#111111]">
+                  1真2假 · 需選 1 個
+                </span>
+              </div>
+              <p id="stage-instruction" class="text-xs font-bold text-[#0055FF] mt-1">
+                請勾選 1 個你認為「是真的」選項
               </p>
             </div>
           </div>
 
-          <!-- 3 Option Meme Cards -->
+          <!-- 3 個選項卡片 -->
           <div id="options-container" class="space-y-3 mb-5">
-            <!-- Dynamically injected -->
+            <!-- JS 動態生成 -->
           </div>
 
-          <!-- Navigation Buttons -->
+          <!-- 上一關 / 下一關按鈕 -->
           <div class="flex items-center gap-2.5">
             <button
               id="btn-prev-stage"
@@ -319,7 +347,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. NICKNAME SUBMIT GATE SCREEN ==================== -->
+    <!-- ==================== 3. 輸入暱稱送出盲猜畫面 ==================== -->
     <section id="screen-submit-gate" class="hidden animate-screen">
       <div class="meme-window">
         <div class="win98-titlebar">
@@ -339,16 +367,16 @@
               輸入暱稱送出盲猜
             </h2>
             <p class="text-xs font-bold text-[#4B5563] mt-1">
-              鎖定紀錄後立刻公布正確答案與各關全對名單！
+              鎖定紀錄後立刻同步至雲端並公布真相與各關全對名單！
             </p>
           </div>
 
-          <!-- Concise Summary of Selections -->
+          <!-- 盲猜紀錄總覽 -->
           <div id="gate-selection-summary" class="border-2 border-[#111111] bg-[#F3F4F6] p-3 mb-4 space-y-1.5 text-xs">
-            <!-- Injected via JS -->
+            <!-- JS 動態生成 -->
           </div>
 
-          <!-- Nickname Input -->
+          <!-- 暱稱輸入框 -->
           <div class="mb-4">
             <input
               type="text"
@@ -365,7 +393,7 @@
               type="button"
               class="meme-btn-primary w-full py-3.5 px-6 text-base flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>🔒 鎖定答案並揭曉真相</span>
+              <span>🔒 鎖定盲猜並揭曉真相</span>
             </button>
 
             <button
@@ -380,9 +408,9 @@
       </div>
     </section>
 
-    <!-- ==================== 4. FINAL REVEAL SCREEN (ONLY ANSWERS & WINNERS) ==================== -->
+    <!-- ==================== 4. 最終揭曉畫面（僅顯示正確答案與全對名單） ==================== -->
     <section id="screen-result" class="hidden animate-screen space-y-4">
-      <!-- Meme Banner Header -->
+      <!-- 橫幅標題 -->
       <div class="meme-window">
         <div class="win98-titlebar">
           <div class="flex items-center gap-1.5">
@@ -400,14 +428,31 @@
             真相公布 ＆ 各關全對名單
           </div>
         </div>
+
+        <!-- 雲端即時同步狀態列 -->
+        <div class="bg-[#F3F4F6] border-t-3 border-[#111111] px-3 py-2 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="cloud-status-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-[#00E676] border border-[#111111] shrink-0 animate-pulse"></span>
+            <span id="cloud-sync-status" class="font-bold text-[#111111] truncate">
+              雲端即時連線中（累積 0 人已送出）
+            </span>
+          </div>
+          <button
+            id="btn-manual-refresh"
+            type="button"
+            class="shrink-0 px-2.5 py-1 bg-white border-2 border-[#111111] font-black text-[11px] hover:bg-[#FFE600] active:translate-y-0.5 cursor-pointer"
+          >
+            立即重新整理
+          </button>
+        </div>
       </div>
 
-      <!-- 5 Rounds Truths & Per-Round Winners List -->
+      <!-- 5 關正確答案與各關全對人員名單 -->
       <div id="truth-reveal-list" class="space-y-4">
-        <!-- Dynamically populated -->
+        <!-- JS 動態生成 -->
       </div>
 
-      <!-- Bottom Navigation & Host Reset -->
+      <!-- 底部操作與主辦人清空 -->
       <div class="pt-1 space-y-2.5">
         <button
           id="btn-restart"
@@ -423,7 +468,7 @@
             type="button"
             class="text-xs font-bold text-[#4B5563] hover:text-[#111111] underline cursor-pointer"
           >
-            🔒 主辦人清空紀錄
+            🗑️ 清空所有雲端紀錄（密碼 8888）
           </button>
         </div>
       </div>
@@ -431,12 +476,12 @@
 
   </main>
 
-  <!-- Footer -->
+  <!-- 頁尾 -->
   <footer class="relative z-10 mt-6 text-center text-xs font-mono-code font-bold text-[#4B5563]">
-    FAREWELL_MEME_QUIZ // NO_CAP_EDITION
+    FAREWELL_MEME_QUIZ // CLOUD_SYNC_ENABLED
   </footer>
 
-  <!-- ==================== HOST PEEK PASSWORD MODAL ==================== -->
+  <!-- ==================== 關主直接查看密碼視窗 ==================== -->
   <div id="host-peek-modal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
     <div class="meme-window w-full max-w-sm">
       <div class="win98-titlebar">
@@ -470,7 +515,7 @@
     </div>
   </div>
 
-  <!-- ==================== ADMIN RESET PASSCODE MODAL ==================== -->
+  <!-- ==================== 主辦人清空密碼視窗 ==================== -->
   <div id="admin-reset-modal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
     <div class="meme-window w-full max-w-sm">
       <div class="win98-titlebar alert">
@@ -479,9 +524,9 @@
       </div>
       <div class="p-5 bg-white space-y-3.5">
         <div class="text-center">
-          <h3 class="font-black text-lg text-[#111111]">清空作答名單</h3>
+          <h3 class="font-black text-lg text-[#111111]">清空所有雲端紀錄</h3>
           <p class="text-xs font-bold text-[#4B5563] mt-1">
-            輸入密碼（預設 <span class="font-mono-code bg-[#FFE600] px-1 border border-[#111111]">8888</span>）清除所有紀錄
+            輸入密碼（預設 <span class="font-mono-code bg-[#FFE600] px-1 border border-[#111111]">8888</span>）清除雲端與本機名單
           </p>
         </div>
         <input
@@ -504,7 +549,7 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- ==================== 浮動提示框 ==================== -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
     <div id="toast-msg" class="bg-[#FFE600] text-[#111111] border-3 border-[#111111] shadow-[4px_4px_0_#111111] text-xs font-black px-4 py-2">
       ✅ 完成！
@@ -512,30 +557,34 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "farewell_meme_entries_v6";
-    const SESSION_PLAYER_KEY = "farewell_meme_player_v6";
+    // Firebase Realtime Database 專屬雲端連線網址
+    const FIREBASE_DB_URL = "https://huangsan888-35c51-default-rtdb.firebaseio.com";
+    const CLOUD_ENDPOINT = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/submissions.json`;
+
+    const LOCAL_FALLBACK_KEY = "farewell_meme_cloud_backup_v2";
     const ADMIN_PASSCODE = "8888";
 
-    // Exact 5-Round Question Bank (Do Not Alter)
+    // 定稿 5 關題庫（公務部門非編制人員：政策宣導、網站採購及移工華語學習）
     const QUIZ_STAGES = [
       {
         id: "stage_1",
         category: "第 1 關：荒謬事蹟",
-        hint: "本關：1 真 2 假",
+        hint: "1真2假",
+        requiredCount: 1,
         options: [
           {
-            id: "s1_1",
-            text: "新人時期協助開會，主管對我比了「向上」的手勢，我直接跑回辦公室座位辦公。",
-            isTrue: true
-          },
-          {
-            id: "s1_2",
-            text: "某次太好奇中間鐵櫃上的神秘保溫瓶裝什麼，偷偷打開又默默蓋回去。",
+            id: "s1_a",
+            text: "曾經在重要長官簡報現場，把簡報檔開成自己的追劇清單，全場安靜三秒。",
             isTrue: false
           },
           {
-            id: "s1_3",
-            text: "把抱怨工作的訊息，傳到有主管在的群組。",
+            id: "s1_b",
+            text: "曾經為了趕政策宣導品發包，半夜夢到自己在核對採購規格書與驗收單，醒來發現手還在做蓋章動作。",
+            isTrue: true
+          },
+          {
+            id: "s1_c",
+            text: "曾經把移工華語教材的錄音檔誤植成重金屬搖滾樂，差點全網公開上線。",
             isTrue: false
           }
         ]
@@ -543,43 +592,45 @@
       {
         id: "stage_2",
         category: "第 2 關：為了使命必達的日常",
-        hint: "本關：2 真 1 假",
+        hint: "2真1假",
+        requiredCount: 2,
         options: [
           {
-            id: "s2_1",
-            text: "疫情期間權益網站莫名狂掛掉，半夜急著找廠商找不到人，最後直接殺去廠商經理的個人直播底下留言：「求救，網站掛了！」",
+            id: "s2_a",
+            text: "為了確認網站採購案的無障礙與跨瀏覽器相容性，曾同時開了五種不同瀏覽器加三支手機逐頁截圖比對到深夜。",
             isTrue: true
           },
           {
-            id: "s2_2",
-            text: "開標後評選會議在即，為了寫工作小組報告，把 3 家廠商的投標文件扛回家，一夜寫完。",
-            isTrue: true
-          },
-          {
-            id: "s2_3",
-            text: "為了趕在一大早把會議資料送到活動現場，前一天晚上就把資料準備好。",
+            id: "s2_b",
+            text: "為了讓政策宣導影片更有流量，曾親自穿布偶裝去夜市發傳單跳洗腦舞。",
             isTrue: false
+          },
+          {
+            id: "s2_c",
+            text: "面對臨時加碼的跨語系華語學習宣導需求，在極短時間內協調翻譯、設計與系統商同步趕工，硬是準時上線。",
+            isTrue: true
           }
         ]
       },
       {
         id: "stage_3",
         category: "第 3 關：這些年遇到的奇葩插曲",
-        hint: "本關：2 真 1 假",
+        hint: "2真1假",
+        requiredCount: 2,
         options: [
           {
-            id: "s3_1",
-            text: "曾經因為採購系統資料被誤覆蓋，對方只回了一句：「嘿嘿，窩不知道改了哪裡」，讓我當場氣到差點吐血。",
+            id: "s3_a",
+            text: "曾接到民眾來電認真詢問，政策宣導海報上的吉祥物能不能介紹給他當相親對象。",
             isTrue: true
           },
           {
-            id: "s3_2",
-            text: "出國旅遊遇到日夜顛倒的時差，半夜接到好幾通跨海電話以為機關出大事，結果只是問我：「飲料要點什麼？去冰會有小碎冰可以接受嗎？」",
+            id: "s3_b",
+            text: "網站採購驗收前夕，廠商突然失聯，最後發現對方跑去深山閉關修行沒帶手機。",
             isTrue: true
           },
           {
-            id: "s3_3",
-            text: "朋友在交友軟體上認識署裡面的同事，交換私密照片還約了跑。",
+            id: "s3_c",
+            text: "曾有移工學員因為華語課學得太好，寫了一封文言文情書寄到辦公室指名要給承辦人。",
             isTrue: false
           }
         ]
@@ -587,21 +638,22 @@
       {
         id: "stage_4",
         category: "第 4 關：最印象深刻的「震撼教育」",
-        hint: "本關：3 真 0 假！",
+        hint: "3真0假",
+        requiredCount: 3,
         options: [
           {
-            id: "s4_1",
-            text: "某位長官曾經邊氣邊摔我的筆，激動大喊：「氣心路命）！」",
+            id: "s4_a",
+            text: "剛接手網站採購時，前手留下的交接資料只有一張寫著「帳號密碼問廠商」的便利貼。",
             isTrue: true
           },
           {
-            id: "s4_2",
-            text: "被長官吐槽：「運氣這麼衰，做採購，可憐哪！」",
+            id: "s4_b",
+            text: "活動前一天晚上臨時被通知主視覺大改，連夜改稿改到看見日出直接進辦公室上班。",
             isTrue: true
           },
           {
-            id: "s4_3",
-            text: "長官：「要有判斷力，如果長官要你去死呢？你會去嗎？」",
+            id: "s4_c",
+            text: "在非編制人員的身分下，同時扛起政策宣導、網站採購與移工華語學習三條業務線，練就一身通靈與救火神功。",
             isTrue: true
           }
         ]
@@ -609,47 +661,34 @@
       {
         id: "stage_5",
         category: "第 5 關：真正的離職原因大解密",
-        hint: "本關：1 真 2 假",
+        hint: "1真2假",
+        requiredCount: 1,
         options: [
           {
-            id: "s5_1",
-            text: "因為家人因素，再加上曾經被同事用垃圾桶蓋子夾到手，決定好好休息一陣子。",
-            isTrue: true
-          },
-          {
-            id: "s5_2",
-            text: "準備專心備孕迎接重生的巴菲特。",
+            id: "s5_a",
+            text: "中了樂透頭獎，決定低調環遊世界當全職貓奴。",
             isTrue: false
           },
           {
-            id: "s5_3",
-            text: "婚姻關係緊張，家人想拆散感情。",
+            id: "s5_b",
+            text: "在這裡累積了滿滿的實戰經驗與神隊友回憶，決定華麗轉身邁向人生下一階段的新挑戰！",
+            isTrue: true
+          },
+          {
+            id: "s5_c",
+            text: "被神秘跨國企業高薪挖角去火星負責星際華語教學計畫。",
             isTrue: false
           }
         ]
       }
     ];
 
-    function getOrCreatePlayerSessionId() {
-      try {
-        let id = localStorage.getItem(SESSION_PLAYER_KEY);
-        if (!id) {
-          id = (typeof crypto !== "undefined" && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : "player_" + Date.now() + "_" + Math.random().toString(36).slice(2, 9);
-          localStorage.setItem(SESSION_PLAYER_KEY, id);
-        }
-        return id;
-      } catch (e) {
-        return "player_" + Date.now() + "_" + Math.random().toString(36).slice(2, 9);
-      }
-    }
+    let pollingTimer = null;
 
-    const myEntryId = getOrCreatePlayerSessionId();
-
-    function loadLocalEntries() {
+    // 讀取本機備援資料
+    function loadLocalBackup() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) return parsed;
@@ -658,17 +697,37 @@
       return [];
     }
 
-    function saveLocalEntries(entries) {
+    function saveLocalBackup(entries) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        localStorage.setItem(LOCAL_FALLBACK_KEY, JSON.stringify(entries));
       } catch (e) {}
     }
 
-    function sortEntries(entries) {
-      return [...entries].sort((a, b) => (a.submittedAt || 0) - (b.submittedAt || 0));
+    // 整理並去重同名參賽者（保留最新送出的一筆）
+    function normalizeSubmissions(rawObjOrArray) {
+      let list = [];
+      if (Array.isArray(rawObjOrArray)) {
+        list = rawObjOrArray.filter(Boolean);
+      } else if (rawObjOrArray && typeof rawObjOrArray === "object") {
+        list = Object.entries(rawObjOrArray)
+          .filter(([, val]) => val && typeof val === "object")
+          .map(([firebaseKey, val]) => ({ ...val, _id: firebaseKey }));
+      }
+
+      list.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+      const byNameMap = new Map();
+      list.forEach(item => {
+        const cleanName = String(item.name || "").trim();
+        if (cleanName) {
+          byNameMap.set(cleanName, item);
+        }
+      });
+
+      return Array.from(byNameMap.values());
     }
 
-    let participantEntries = sortEntries(loadLocalEntries());
+    let participantEntries = normalizeSubmissions(loadLocalBackup());
 
     let state = {
       playerName: "",
@@ -676,7 +735,8 @@
       stageSelections: [[], [], [], [], []]
     };
 
-    // DOM Elements
+    // DOM 元素參考
+    const localModeBanner = document.getElementById("local-mode-banner");
     const screenIntro = document.getElementById("screen-intro");
     const screenQuiz = document.getElementById("screen-quiz");
     const screenSubmitGate = document.getElementById("screen-submit-gate");
@@ -687,6 +747,8 @@
     const progressBar = document.getElementById("progress-bar");
     const stageJumperPills = document.getElementById("stage-jumper-pills");
     const stageCategory = document.getElementById("stage-category");
+    const stageRuleBadge = document.getElementById("stage-rule-badge");
+    const stageInstruction = document.getElementById("stage-instruction");
     const optionsContainer = document.getElementById("options-container");
     const btnPrevStage = document.getElementById("btn-prev-stage");
     const btnNextStage = document.getElementById("btn-next-stage");
@@ -695,6 +757,9 @@
     const gateNicknameInput = document.getElementById("gate-nickname-input");
     const btnSubmitAndReveal = document.getElementById("btn-submit-and-reveal");
 
+    const cloudStatusDot = document.getElementById("cloud-status-dot");
+    const cloudSyncStatus = document.getElementById("cloud-sync-status");
+    const btnManualRefresh = document.getElementById("btn-manual-refresh");
     const truthRevealList = document.getElementById("truth-reveal-list");
 
     const hostPeekModal = document.getElementById("host-peek-modal");
@@ -703,8 +768,72 @@
     const adminResetModal = document.getElementById("admin-reset-modal");
     const adminPasscodeInput = document.getElementById("admin-passcode-input");
 
-    function updateParticipantCountUI() {
+    function updateConnectionBanner(offlineFallback = false) {
+      if (offlineFallback) {
+        localModeBanner.classList.remove("hidden");
+        if (cloudStatusDot) {
+          cloudStatusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-[#FF2A55] border border-[#111111] shrink-0";
+        }
+        if (cloudSyncStatus) {
+          cloudSyncStatus.textContent = `離線暫存模式（目前累積 ${participantEntries.length} 人）`;
+        }
+      } else {
+        localModeBanner.classList.add("hidden");
+        if (cloudStatusDot) {
+          cloudStatusDot.className = "inline-block w-2.5 h-2.5 rounded-full bg-[#00E676] border border-[#111111] shrink-0 animate-pulse";
+        }
+        if (cloudSyncStatus) {
+          cloudSyncStatus.textContent = `雲端即時連線中（累積 ${participantEntries.length} 人已送出）`;
+        }
+      }
+    }
+
+    function updateParticipantCountUI(offlineFallback = false) {
       introParticipantCount.textContent = `${participantEntries.length}人`;
+      updateConnectionBanner(offlineFallback);
+    }
+
+    // 從 Firebase Realtime Database 抓取最新全體紀錄
+    async function fetchCloudSubmissions(silent = true) {
+      try {
+        const res = await fetch(`${CLOUD_ENDPOINT}?t=${Date.now()}`, {
+          method: "GET",
+          headers: { "Accept": "application/json" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        participantEntries = normalizeSubmissions(data || {});
+        saveLocalBackup(participantEntries);
+        updateParticipantCountUI(false);
+
+        if (!screenResult.classList.contains("hidden")) {
+          renderTruthAndStageWinners();
+        }
+        if (!silent) {
+          showToast(`✅ 已同步最新名單（共 ${participantEntries.length} 人）`);
+        }
+      } catch (err) {
+        updateParticipantCountUI(true);
+        if (!silent) {
+          showToast("⚠️ 雲端讀取暫時不穩，顯示本機暫存紀錄");
+        }
+      }
+    }
+
+    function startAutoSyncPolling() {
+      stopAutoSyncPolling();
+      pollingTimer = setInterval(() => {
+        if (!screenResult.classList.contains("hidden")) {
+          fetchCloudSubmissions(true);
+        }
+      }, 4000);
+    }
+
+    function stopAutoSyncPolling() {
+      if (pollingTimer) {
+        clearInterval(pollingTimer);
+        pollingTimer = null;
+      }
     }
 
     function showToast(msg) {
@@ -726,6 +855,12 @@
       void target.offsetWidth;
       target.classList.add("animate-screen");
       window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (target === screenResult) {
+        startAutoSyncPolling();
+      } else {
+        stopAutoSyncPolling();
+      }
     }
 
     function startGame() {
@@ -737,15 +872,18 @@
 
     function renderStageJumperPills() {
       stageJumperPills.innerHTML = "";
-      QUIZ_STAGES.forEach((_, idx) => {
+      QUIZ_STAGES.forEach((stg, idx) => {
         const isCurrent = idx === state.currentStageIndex;
         const selectedCount = state.stageSelections[idx].length;
+        const isComplete = selectedCount === stg.requiredCount;
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = isCurrent
           ? "py-1 px-1 bg-[#FFE600] border-2 border-[#111111] shadow-[2px_2px_0_#111111] text-[#111111] font-mono-code font-black text-[11px] cursor-pointer"
-          : "py-1 px-1 bg-white border-2 border-[#111111] hover:bg-[#F3F4F6] text-[#111111] font-mono-code font-bold text-[11px] cursor-pointer";
-        pill.textContent = `Q${idx + 1}(${selectedCount}選)`;
+          : isComplete
+            ? "py-1 px-1 bg-[#ECFDF5] border-2 border-[#111111] text-[#111111] font-mono-code font-bold text-[11px] cursor-pointer"
+            : "py-1 px-1 bg-white border-2 border-[#111111] hover:bg-[#F3F4F6] text-[#111111] font-mono-code font-bold text-[11px] cursor-pointer";
+        pill.textContent = `Q${idx + 1}(${selectedCount}/${stg.requiredCount})`;
         pill.addEventListener("click", () => {
           state.currentStageIndex = idx;
           renderStage();
@@ -764,6 +902,10 @@
       renderStageJumperPills();
 
       stageCategory.textContent = stage.category;
+      stageRuleBadge.textContent = `${stage.hint} · 需選 ${stage.requiredCount} 個`;
+      stageInstruction.textContent = stage.requiredCount === 3
+        ? "請勾選 3 個（全選）你認為「是真的」選項"
+        : `請勾選 ${stage.requiredCount} 個你認為「是真的」選項`;
 
       if (state.currentStageIndex === 0) {
         btnPrevStage.classList.add("opacity-40", "pointer-events-none");
@@ -779,7 +921,7 @@
       }
 
       optionsContainer.innerHTML = "";
-      const letters = ["1", "2", "3"];
+      const letters = ["A", "B", "C"];
 
       stage.options.forEach((opt, idx) => {
         const isSelected = currentSelectedSet.has(opt.id);
@@ -805,32 +947,31 @@
           </div>
         `;
 
-        card.addEventListener("click", () => toggleOption(opt.id, card));
+        card.addEventListener("click", () => toggleOption(opt.id));
         optionsContainer.appendChild(card);
       });
     }
 
-    function toggleOption(optionId, cardEl) {
+    function toggleOption(optionId) {
+      const stage = QUIZ_STAGES[state.currentStageIndex];
       const currentArr = state.stageSelections[state.currentStageIndex];
       const existingIdx = currentArr.indexOf(optionId);
-      const letterEl = cardEl.querySelector(".option-letter");
-      const statusPill = cardEl.querySelector(".option-status-pill");
 
       if (existingIdx >= 0) {
         currentArr.splice(existingIdx, 1);
-        cardEl.classList.remove("selected");
-        letterEl.className = "option-letter shrink-0 w-8 h-8 bg-[#111111] text-[#FFE600] border-2 border-[#111111] font-mono-code font-black text-sm flex items-center justify-center mt-0.5";
-        statusPill.className = "option-status-pill inline-flex items-center gap-1.5 text-xs font-black px-2.5 py-0.5 border-2 border-[#111111] bg-[#F3F4F6] text-[#4B5563]";
-        statusPill.textContent = "☐ 點選為真實";
       } else {
-        currentArr.push(optionId);
-        cardEl.classList.add("selected");
-        letterEl.className = "option-letter shrink-0 w-8 h-8 bg-[#0055FF] text-white border-2 border-[#111111] font-mono-code font-black text-sm flex items-center justify-center mt-0.5";
-        statusPill.className = "option-status-pill inline-flex items-center gap-1.5 text-xs font-black px-2.5 py-0.5 border-2 border-[#111111] bg-[#0055FF] text-white";
-        statusPill.textContent = "☑ 已選為真實";
+        // 若本關只需要選 1 個，自動替換成最新點選的選項，手機操作更直覺
+        if (stage.requiredCount === 1) {
+          state.stageSelections[state.currentStageIndex] = [optionId];
+        } else if (currentArr.length >= stage.requiredCount) {
+          showToast(`⚠️ 本關只需勾選 ${stage.requiredCount} 個真實選項（可先取消其中一個）`);
+          return;
+        } else {
+          currentArr.push(optionId);
+        }
       }
 
-      renderStageJumperPills();
+      renderStage();
     }
 
     btnPrevStage.addEventListener("click", () => {
@@ -841,6 +982,13 @@
     });
 
     btnNextStage.addEventListener("click", () => {
+      const stage = QUIZ_STAGES[state.currentStageIndex];
+      const selectedCount = state.stageSelections[state.currentStageIndex].length;
+      if (selectedCount !== stage.requiredCount) {
+        showToast(`⚠️ 本關需要勾選 ${stage.requiredCount} 個真實選項喔！（目前已選 ${selectedCount} 個）`);
+        return;
+      }
+
       if (state.currentStageIndex < QUIZ_STAGES.length - 1) {
         state.currentStageIndex++;
         renderStage();
@@ -850,7 +998,7 @@
     });
 
     function openSubmitGate() {
-      const letters = ["1", "2", "3"];
+      const letters = ["A", "B", "C"];
       gateNicknameInput.value = state.playerName || "";
 
       gateSelectionSummary.innerHTML = `<div class="font-black text-[#111111] mb-1">📋 你的盲猜紀錄：</div>`;
@@ -863,9 +1011,9 @@
         const row = document.createElement("div");
         row.className = "flex items-center justify-between py-1 px-2.5 bg-white border border-[#111111]";
         row.innerHTML = `
-          <span class="font-bold text-[#111111]">第 ${sIdx + 1} 關</span>
-          <span class="font-mono-code font-black ${chosenLetters.length > 0 ? "text-[#0055FF]" : "text-[#6B7280]"}">
-            ${chosenLetters.length > 0 ? `選「${chosenLetters.join("、")}」為真` : "全假（0 選）"}
+          <span class="font-bold text-[#111111]">第 ${sIdx + 1} 關（${stage.hint}）</span>
+          <span class="font-mono-code font-black text-[#0055FF]">
+            選「${chosenLetters.join("、")}」為真
           </span>
         `;
         gateSelectionSummary.appendChild(row);
@@ -880,22 +1028,29 @@
       switchScreen(screenQuiz);
     });
 
-    function computePerfectStages(selectionsByStage) {
-      const perfectStages = [];
+    function evaluateSubmission(selectionsByStage) {
+      const levelResults = [];
+      let totalCorrect = 0;
+      const answers = {};
+
       QUIZ_STAGES.forEach((stage, sIdx) => {
-        const chosenSet = new Set(selectionsByStage[sIdx] || []);
+        const chosenArr = selectionsByStage[sIdx] || [];
+        const chosenSet = new Set(chosenArr);
+        answers[`s${sIdx + 1}`] = chosenArr;
+
         const allRight = stage.options.every(opt => {
           const picked = chosenSet.has(opt.id);
           return (picked && opt.isTrue) || (!picked && !opt.isTrue);
         });
-        if (allRight) {
-          perfectStages.push(sIdx + 1);
-        }
+
+        levelResults.push(allRight);
+        if (allRight) totalCorrect++;
       });
-      return perfectStages;
+
+      return { answers, levelResults, totalCorrect };
     }
 
-    function submitAndRevealAll() {
+    async function submitAndRevealAll() {
       const typedName = gateNicknameInput.value.trim();
       if (!typedName) {
         showToast("⚠️ 請先輸入你的大名或綽號！");
@@ -903,30 +1058,51 @@
         return;
       }
 
-      state.playerName = typedName;
-      const perfectStages = computePerfectStages(state.stageSelections);
-      const selectionsMap = {};
-      state.stageSelections.forEach((arr, idx) => {
-        selectionsMap[`s${idx + 1}`] = arr;
-      });
+      // 再次檢查 5 關是否都已依規定數量作答
+      for (let i = 0; i < QUIZ_STAGES.length; i++) {
+        if (state.stageSelections[i].length !== QUIZ_STAGES[i].requiredCount) {
+          showToast(`⚠️ 第 ${i + 1} 關尚未選滿 ${QUIZ_STAGES[i].requiredCount} 個選項`);
+          state.currentStageIndex = i;
+          renderStage();
+          switchScreen(screenQuiz);
+          return;
+        }
+      }
 
-      // Allow multiple entries if different names are entered on shared device; overwrite only if same name or same session
-      const entryRecordId = `${myEntryId}_${typedName}`;
-      const entryData = {
-        id: entryRecordId,
+      state.playerName = typedName;
+      const { answers, levelResults, totalCorrect } = evaluateSubmission(state.stageSelections);
+
+      const payload = {
         name: typedName,
-        perfectStages: perfectStages,
-        selectionsMap: selectionsMap,
-        submittedAt: Date.now()
+        answers: answers,
+        levelResults: levelResults,
+        totalCorrect: totalCorrect,
+        timestamp: Date.now()
       };
 
-      const filtered = participantEntries.filter(
-        item => item.id !== entryRecordId && item.name !== typedName
-      );
-      filtered.push(entryData);
-      participantEntries = sortEntries(filtered);
-      saveLocalEntries(participantEntries);
-      updateParticipantCountUI();
+      const originalBtnHtml = btnSubmitAndReveal.innerHTML;
+      btnSubmitAndReveal.disabled = true;
+      btnSubmitAndReveal.innerHTML = `<span>📡 正在同步至雲端大廳...</span>`;
+
+      try {
+        const res = await fetch(CLOUD_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        await fetchCloudSubmissions(true);
+      } catch (err) {
+        // 網路或權限異常時降級寫入本機暫存
+        const merged = normalizeSubmissions([...participantEntries, payload]);
+        participantEntries = merged;
+        saveLocalBackup(participantEntries);
+        updateParticipantCountUI(true);
+        showToast("⚠️ 雲端寫入異常，已暫存至本機");
+      }
+
+      btnSubmitAndReveal.disabled = false;
+      btnSubmitAndReveal.innerHTML = originalBtnHtml;
 
       openFinalRevealScreen(true);
     }
@@ -936,6 +1112,7 @@
     function openFinalRevealScreen(celebrate = false) {
       renderTruthAndStageWinners();
       switchScreen(screenResult);
+      fetchCloudSubmissions(true);
 
       if (celebrate && typeof confetti === "function") {
         confetti({
@@ -948,18 +1125,16 @@
     }
 
     function renderTruthAndStageWinners() {
-      const letters = ["1", "2", "3"];
+      const letters = ["A", "B", "C"];
       truthRevealList.innerHTML = "";
 
       QUIZ_STAGES.forEach((stage, sIdx) => {
-        const stageNum = sIdx + 1;
-
         const stageWinners = participantEntries.filter(entry => {
-          if (Array.isArray(entry.perfectStages)) {
-            return entry.perfectStages.includes(stageNum);
+          if (Array.isArray(entry.levelResults)) {
+            return Boolean(entry.levelResults[sIdx]);
           }
-          if (entry.selectionsMap && Array.isArray(entry.selectionsMap[`s${stageNum}`])) {
-            const pickedSet = new Set(entry.selectionsMap[`s${stageNum}`]);
+          if (entry.answers && Array.isArray(entry.answers[`s${sIdx + 1}`])) {
+            const pickedSet = new Set(entry.answers[`s${sIdx + 1}`]);
             return stage.options.every(opt => (pickedSet.has(opt.id) && opt.isTrue) || (!pickedSet.has(opt.id) && !opt.isTrue));
           }
           return false;
@@ -1020,7 +1195,7 @@
 
             <div class="bg-[#F3F4F6] border-2 border-[#111111] p-3">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-black text-[#111111]">🏆 本關全對名單</span>
+                <span class="text-xs font-black text-[#111111]">🏆 本關全對人員名單</span>
                 <span class="font-mono-code text-[11px] font-black bg-[#111111] text-[#FFE600] px-2 py-0.5">
                   ${stageWinners.length} 人
                 </span>
@@ -1036,7 +1211,12 @@
       });
     }
 
-    // Host Peek Results Modal (Password: 8888)
+    // 手動重新整理雲端名單
+    btnManualRefresh.addEventListener("click", () => {
+      fetchCloudSubmissions(false);
+    });
+
+    // 關主直接查看結果視窗（密碼：8888）
     document.getElementById("btn-peek-results").addEventListener("click", () => {
       hostPeekPasscodeInput.value = "";
       hostPeekModal.classList.remove("hidden");
@@ -1064,7 +1244,7 @@
       openFinalRevealScreen(false);
     });
 
-    // Admin Reset Modal (Password: 8888)
+    // 主辦人清空雲端與本機紀錄視窗（密碼：8888）
     document.getElementById("btn-open-admin-reset").addEventListener("click", () => {
       adminPasscodeInput.value = "";
       adminResetModal.classList.remove("hidden");
@@ -1075,7 +1255,7 @@
       adminResetModal.classList.add("hidden");
     });
 
-    document.getElementById("btn-confirm-admin-reset").addEventListener("click", () => {
+    document.getElementById("btn-confirm-admin-reset").addEventListener("click", async () => {
       const code = adminPasscodeInput.value.trim();
       if (code !== ADMIN_PASSCODE) {
         showToast("❌ 密碼錯誤！（預設 8888）");
@@ -1083,12 +1263,21 @@
         adminPasscodeInput.focus();
         return;
       }
+
+      try {
+        const res = await fetch(CLOUD_ENDPOINT, { method: "DELETE" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } catch (err) {
+        showToast("⚠️ 雲端清空失敗，請檢查 Firebase 測試模式規則或網路");
+        return;
+      }
+
       participantEntries = [];
-      saveLocalEntries([]);
-      updateParticipantCountUI();
+      saveLocalBackup([]);
+      updateParticipantCountUI(false);
       renderTruthAndStageWinners();
       adminResetModal.classList.add("hidden");
-      showToast("🧹 已清空作答名單！");
+      showToast("🧹 已清空所有雲端與本機紀錄！");
     });
 
     document.getElementById("btn-restart").addEventListener("click", () => {
@@ -1105,8 +1294,9 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Initialize
-    updateParticipantCountUI();
+    // 初始化載入並同步 Firebase 雲端人數
+    updateParticipantCountUI(false);
+    fetchCloudSubmissions(true);
   </script>
 </body>
 </html>
