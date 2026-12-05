@@ -3,501 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>職場版：真真假假大解密 ✨</title>
+  <title>職場版：真真假假大解密 | MEME.EXE</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Zen Maru Gothic, Noto Sans TC & JetBrains Mono -->
+  <!-- Google Fonts: Anton, Noto Sans TC, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Noto+Sans+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
     :root {
-      --bg-cream: #FFFDF9;
-      --ink-dark: #1E293B;
-      --mint-soft: #A7F3D0;
-      --mint-deep: #10B981;
-      --peach-soft: #FDA4AF;
-      --peach-deep: #FB7185;
-      --lemon-soft: #FEF08A;
-      --lemon-deep: #FACC15;
-      --sky-soft: #BAE6FD;
-      --sky-deep: #38BDF8;
+      --meme-yellow: #FFE600;
+      --meme-blue: #0055FF;
+      --meme-red: #FF2A55;
+      --meme-green: #00E676;
+      --ink-black: #111111;
     }
 
     body {
-      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--ink-dark);
-      /* Cute Pastel Polka-Dot + Soft Gradient Sky Background */
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #E8E4D9;
       background-image:
-        radial-gradient(circle at 12% 15%, rgba(253, 164, 175, 0.28) 0%, transparent 32%),
-        radial-gradient(circle at 88% 20%, rgba(186, 230, 253, 0.35) 0%, transparent 35%),
-        radial-gradient(circle at 80% 82%, rgba(167, 243, 208, 0.32) 0%, transparent 35%),
-        radial-gradient(circle at 18% 85%, rgba(254, 240, 138, 0.35) 0%, transparent 32%),
-        radial-gradient(#CBD5E1 1.35px, transparent 1.35px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
-      background-attachment: fixed;
+        linear-gradient(to right, rgba(17, 17, 17, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 12px 12px;
+      color: var(--ink-black);
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    .font-mono-num {
+    .font-impact {
+      font-family: 'Anton', 'Noto Sans TC', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Trendy Kawaii Pop Card (Hard Offset Shadow) */
-    .kawaii-card {
+    /* Retro Windows 98 / Neo-Brutalist Meme Window */
+    .meme-window {
       background: #FFFFFF;
-      border: 2.5px solid #1E293B;
-      box-shadow: 5px 5px 0px #1E293B;
-      border-radius: 1.75rem;
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0 #111111;
+      border-radius: 4px;
+      overflow: hidden;
     }
 
-    .kawaii-card-sm {
-      background: #FFFFFF;
-      border: 2px solid #1E293B;
-      box-shadow: 3px 3px 0px #1E293B;
-      border-radius: 1.25rem;
+    .win98-titlebar {
+      background: linear-gradient(90deg, #000080 0%, #1084D0 100%);
+      color: #FFFFFF;
+      border-bottom: 3px solid #111111;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-weight: 800;
+      font-size: 12px;
     }
 
-    /* Squishy Tactile Button */
-    .kawaii-btn {
-      border: 2.5px solid #1E293B;
-      box-shadow: 4px 4px 0px #1E293B;
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  box-shadow 0.14s ease,
-                  background-color 0.2s ease;
+    .win98-titlebar.alert {
+      background: linear-gradient(90deg, #B91C1C 0%, #FF2A55 100%);
     }
 
-    .kawaii-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px #1E293B;
+    .win98-ctrl-btn {
+      width: 20px;
+      height: 20px;
+      background: #D4D0C8;
+      color: #111111;
+      border: 2px solid #111111;
+      box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #808080;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      user-select: none;
     }
 
-    .kawaii-btn:active {
+    /* Hard-Shadow Tactile Meme Buttons */
+    .meme-btn-primary {
+      background: var(--meme-yellow);
+      color: #111111;
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+      border-radius: 4px;
+      font-weight: 900;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+
+    .meme-btn-primary:hover {
+      background: #FFF04D;
+    }
+
+    .meme-btn-primary:active {
       transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #1E293B;
+      box-shadow: 1px 1px 0 #111111;
     }
 
-    /* Interactive Option Card */
-    .option-card {
-      border: 2.5px solid #1E293B;
-      box-shadow: 4px 4px 0px #CBD5E1;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  border-color 0.2s ease,
-                  box-shadow 0.2s ease,
-                  background-color 0.2s ease;
+    .meme-btn-secondary {
+      background: #FFFFFF;
+      color: #111111;
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+      border-radius: 4px;
+      font-weight: 800;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     }
 
-    .option-card:active {
-      transform: scale(0.98) translate(2px, 2px);
+    .meme-btn-secondary:hover {
+      background: #F3F4F6;
     }
 
-    .option-card.selected {
-      border-color: #1E293B;
-      background-color: #FEF9C3;
-      box-shadow: 4px 4px 0px #FACC15, 6px 6px 0px #1E293B;
-      transform: translate(-1px, -1px);
+    .meme-btn-secondary:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #111111;
     }
 
-    /* Cute Sticker Stamp Pop Animation */
-    @keyframes stickerPop {
-      0% {
+    /* Option Card Styling */
+    .meme-option {
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0 #111111;
+      border-radius: 4px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+
+    .meme-option:hover {
+      background: #FFFDF0;
+    }
+
+    .meme-option:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #111111;
+    }
+
+    .meme-option.selected {
+      background: #FFE600;
+      border-color: #111111;
+      box-shadow: 4px 4px 0 #0055FF;
+    }
+
+    .border-3 {
+      border-width: 3px;
+    }
+
+    @keyframes screenPop {
+      from {
         opacity: 0;
-        transform: scale(2.2) rotate(-16deg);
+        transform: translateY(8px);
       }
-      60% {
+      to {
         opacity: 1;
-        transform: scale(0.9) rotate(4deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(-2deg);
-      }
-    }
-
-    .stamp-badge {
-      border: 2px solid #1E293B;
-      box-shadow: 2px 2px 0px #1E293B;
-      animation: stickerPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    /* Floating Background Stickers */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-9px) rotate(5deg); }
-    }
-
-    @keyframes floatReverse {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(8px) rotate(-6deg); }
-    }
-
-    .sticker-float-1 { animation: floatSlow 4.8s ease-in-out infinite; }
-    .sticker-float-2 { animation: floatReverse 5.5s ease-in-out infinite; }
-    .sticker-float-3 { animation: floatSlow 6.2s ease-in-out infinite; }
-
-    /* Screen Transition */
-    @keyframes bounceFadeIn {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.98);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
     .animate-screen {
-      animation: bounceFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Cute Striped Pastel Washi Tape */
-    .washi-pastel {
-      background: repeating-linear-gradient(
-        45deg,
-        #FDA4AF,
-        #FDA4AF 8px,
-        #FECDD3 8px,
-        #FECDD3 16px
-      );
-      border: 1.5px solid #1E293B;
+      animation: screenPop 0.22s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between py-5 px-4 sm:py-8 relative">
+<body class="py-4 px-3 sm:py-8 sm:px-4">
 
-  <!-- Decorative Floating Cute SVG Stickers (Pointer-events-none so they never block taps) -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <!-- Top Left Cloud -->
-    <svg class="sticker-float-1 absolute top-6 left-3 sm:left-10 w-16 sm:w-20 opacity-85" viewBox="0 0 100 65" fill="none">
-      <path d="M25 55H76C86.5 55 95 46.5 95 36C95 26.2 87.6 18.1 78.1 17.1C74.5 7.7 65.4 1 54.8 1C42.5 1 32.3 9.9 30.3 21.7C28.6 21.2 26.8 21 25 21C14.5 21 6 29.5 6 40C6 48.3 14.5 55 25 55Z" fill="#E0F2FE" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="43" cy="36" r="2.5" fill="#1E293B"/>
-      <circle cx="61" cy="36" r="2.5" fill="#1E293B"/>
-      <path d="M49 39C50.5 41 53.5 41 55 39" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-      <ellipse cx="37" cy="40" rx="3.5" ry="2" fill="#FDA4AF"/>
-      <ellipse cx="67" cy="40" rx="3.5" ry="2" fill="#FDA4AF"/>
-    </svg>
-
-    <!-- Top Right Sparkle Star -->
-    <svg class="sticker-float-2 absolute top-10 right-4 sm:right-12 w-12 sm:w-14 opacity-90" viewBox="0 0 64 64" fill="none">
-      <path d="M32 4L39.5 22.5L59 24.5L44.2 37.5L48.5 56.5L32 46.5L15.5 56.5L19.8 37.5L5 24.5L24.5 22.5L32 4Z" fill="#FEF08A" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="27" cy="31" r="2" fill="#1E293B"/>
-      <circle cx="37" cy="31" r="2" fill="#1E293B"/>
-    </svg>
-
-    <!-- Bottom Left Bubble Tea -->
-    <svg class="sticker-float-2 hidden sm:block absolute bottom-12 left-8 w-14 opacity-85" viewBox="0 0 64 80" fill="none">
-      <rect x="29" y="4" width="6" height="20" rx="2" transform="rotate(12 29 4)" fill="#FB7185" stroke="#1E293B" stroke-width="2.5"/>
-      <path d="M16 24H48L44 70C43.7 73.3 41 76 37.7 76H26.3C23 76 20.3 73.3 20 70L16 24Z" fill="#FDE68A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="13" y="20" width="38" height="6" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
-      <circle cx="25" cy="66" r="3" fill="#1E293B"/>
-      <circle cx="33" cy="68" r="3" fill="#1E293B"/>
-      <circle cx="39" cy="64" r="3" fill="#1E293B"/>
-      <circle cx="27" cy="44" r="2" fill="#1E293B"/>
-      <circle cx="37" cy="44" r="2" fill="#1E293B"/>
-      <path d="M30 47C31.2 48.5 32.8 48.5 34 47" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-
-    <!-- Bottom Right Mint Flower -->
-    <svg class="sticker-float-3 hidden sm:block absolute bottom-14 right-10 w-14 opacity-85" viewBox="0 0 64 64" fill="none">
-      <circle cx="32" cy="16" r="10" fill="#A7F3D0" stroke="#1E293B" stroke-width="3"/>
-      <circle cx="47" cy="27" r="10" fill="#A7F3D0" stroke="#1E293B" stroke-width="3"/>
-      <circle cx="41" cy="45" r="10" fill="#A7F3D0" stroke="#1E293B" stroke-width="3"/>
-      <circle cx="23" cy="45" r="10" fill="#A7F3D0" stroke="#1E293B" stroke-width="3"/>
-      <circle cx="17" cy="27" r="10" fill="#A7F3D0" stroke="#1E293B" stroke-width="3"/>
-      <circle cx="32" cy="32" r="11" fill="#FEF08A" stroke="#1E293B" stroke-width="3"/>
-      <circle cx="29" cy="31" r="1.8" fill="#1E293B"/>
-      <circle cx="35" cy="31" r="1.8" fill="#1E293B"/>
-    </svg>
+  <!-- Background Floating Meme Doodles -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none opacity-20" aria-hidden="true">
+    <span class="font-impact text-4xl text-[#111111] absolute top-6 left-4 rotate-[-14deg]">???</span>
+    <span class="font-impact text-3xl text-[#FF2A55] absolute top-20 right-6 rotate-[12deg]">NO CAP</span>
+    <span class="font-mono-code font-black text-2xl text-[#0055FF] absolute bottom-28 left-5 rotate-[8deg]">404_社畜</span>
+    <span class="font-impact text-4xl text-[#111111] absolute bottom-12 right-5 rotate-[-10deg]">WTF?!</span>
   </div>
 
   <!-- Main Container -->
-  <main class="relative z-10 w-full max-w-lg mx-auto flex-1 flex flex-col justify-center">
+  <main class="relative z-10 w-full max-w-lg mx-auto">
 
-    <!-- ==================== 1. START SCREEN ==================== -->
-    <section id="screen-intro" class="animate-screen">
-      <div class="kawaii-card relative p-6 sm:p-8 overflow-visible">
-        <!-- Cute Pastel Striped Washi Tape -->
-        <div class="washi-pastel w-28 h-6 mx-auto -mt-9 mb-4 rounded-md transform -rotate-2 shadow-xs"></div>
+    <!-- ==================== 1. INTRO SCREEN ==================== -->
+    <section id="screen-intro" class="animate-screen space-y-4">
+      <!-- Exact Unmodified Hero Image Card -->
+      <div class="bg-[#FF1493] p-2 border-3 border-[#111111] shadow-[5px_5px_0_#111111]">
+        <img
+          id="hero-cover-img"
+          src="barbie.jpg"
+          alt="真真假假大解密 芭比迷因封面"
+          style="width:100%; display:block; border:3px solid #111111;"
+          class="bg-white"
+          onerror="this.onerror=null; this.src='https://placehold.co/800x800/FF1493/FFE600?text=%E8%AB%8B%E5%B0%87%E5%B0%81%E9%9D%A2%E5%9C%96%E5%91%BD%E5%90%8D%E7%82%BA+barbie.jpg';"
+        />
+      </div>
 
-        <!-- Top Kawaii Pill -->
-        <div class="flex justify-center mb-3">
-          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-black tracking-wide bg-[#E0F2FE] text-[#1E293B] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-            🎀 離職前夕機密手札 ・ 辦公室大解密
-          </span>
+      <!-- Concise Rules & Start Window -->
+      <div class="meme-window">
+        <div class="win98-titlebar">
+          <div class="flex items-center gap-1.5">
+            <span>🎮</span>
+            <span>START_GAME.EXE</span>
+          </div>
+          <span class="win98-ctrl-btn">✕</span>
         </div>
 
-        <!-- Main Title -->
-        <h1 class="text-2xl sm:text-3xl font-black text-center text-[#1E293B] leading-snug mb-3 tracking-tight">
-          職場版：<br />
-          <span class="inline-block bg-[#FEF08A] px-2.5 py-0.5 rounded-xl border-2 border-[#1E293B] transform -rotate-1 mr-1">真真假假</span>
-          <span class="inline-block bg-[#FECDD3] px-2.5 py-0.5 rounded-xl border-2 border-[#1E293B] transform rotate-1">大解密 ✨</span>
-        </h1>
-
-        <!-- Intro & Rules Card -->
-        <div class="bg-[#FFFBEB] rounded-2xl border-2 border-[#1E293B] p-4 sm:p-5 mb-5 text-sm sm:text-base text-slate-700 leading-relaxed space-y-3">
-          <p class="font-bold text-[#1E293B]">
-            畢業前夕最後一局！我把在機關這段日子的 <span class="bg-[#A7F3D0] px-1.5 py-0.5 rounded-md border border-[#1E293B]">5 大荒謬傳說</span> 做成猜謎挑戰啦～
-          </p>
-          <div class="bg-white rounded-xl p-3.5 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-xs sm:text-sm space-y-1.5">
-            <div class="font-black text-[#E11D48] flex items-center gap-1.5">
-              <span>💡 玩法超簡單（但小心有陷阱！）</span>
-            </div>
-            <p class="text-slate-700 font-medium">
-              每關 3 件事，<strong>「真假數量完全不固定」</strong>！可能是
-              <span class="font-black text-[#059669] bg-emerald-100 px-1.5 rounded">1 真 2 假</span>、
-              <span class="font-black text-[#059669] bg-emerald-100 px-1.5 rounded">2 真 1 假</span>，甚至
-              <span class="font-black text-[#E11D48] bg-rose-100 px-1.5 rounded">3 個全真</span>！請點選所有你覺得<strong>「是真的」</strong>事件 💖
+        <div class="p-4 sm:p-5 bg-white text-center space-y-3.5">
+          <div class="border-2 border-[#111111] bg-[#FFFBEB] px-3.5 py-2.5 text-left flex items-center gap-2.5">
+            <span class="text-xl shrink-0">🤔</span>
+            <p class="text-xs sm:text-sm font-bold text-[#111111] leading-snug">
+              共 5 關，每關真假數量不固定（可能 1 真、2 真、甚至 3 真 0 假），先盲猜鎖定答案，最後統一揭曉真相與各關全對名單！
             </p>
           </div>
-        </div>
 
-        <!-- Optional Nickname Input on Start Screen -->
-        <div class="mb-5">
-          <label for="intro-nickname-input" class="block text-xs font-black text-[#1E293B] mb-1.5 ml-1">
-            🧸 你的大名 / 辦公室可愛綽號（選填，結算也能填）
-          </label>
-          <input
-            type="text"
-            id="intro-nickname-input"
-            maxlength="18"
-            placeholder="例如：採購小天使、珍奶守護神..."
-            class="w-full px-4 py-3 rounded-2xl border-2 border-[#1E293B] bg-[#FFFDF9] text-sm font-bold text-[#1E293B] placeholder-slate-400 focus:outline-none focus:bg-[#FEF9C3] transition shadow-[2px_2px_0px_#1E293B]"
-          />
-        </div>
-
-        <!-- Start Button -->
-        <button
-          id="btn-start"
-          type="button"
-          class="kawaii-btn w-full py-4 px-6 rounded-2xl bg-[#A7F3D0] hover:bg-[#6EE7B7] text-[#1E293B] font-black text-lg flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>開始挑戰</span>
-          <span class="text-xl">🚀✨</span>
-        </button>
-
-        <!-- Peek Leaderboard & Customizer Toggle -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <!-- Primary CTA Button -->
           <button
-            id="btn-peek-leaderboard"
+            id="btn-start"
             type="button"
-            class="inline-flex items-center gap-1.5 text-xs font-black text-[#1E293B] bg-[#FEF08A] hover:bg-[#FDE047] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] active:translate-x-[1px] active:translate-y-[1px] py-2 px-3.5 rounded-xl transition cursor-pointer"
+            class="meme-btn-primary w-full py-3.5 px-6 text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>🏆 查看目前排行榜</span>
-            <span id="intro-lb-count" class="font-mono-num bg-white border border-[#1E293B] px-1.5 py-0.2 rounded-md text-[11px] text-[#1E293B]">0人</span>
+            <span>🚀 開始盲猜挑戰</span>
           </button>
 
-          <button
-            id="btn-open-editor"
-            type="button"
-            class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#1E293B] bg-white border-2 border-slate-300 hover:border-[#1E293B] py-2 px-3 rounded-xl transition cursor-pointer"
-          >
-            <span>✏️ 自訂題目</span>
-          </button>
+          <!-- Discreet Link to Final Reveal -->
+          <div class="flex items-center justify-center pt-0.5">
+            <button
+              id="btn-peek-results"
+              type="button"
+              class="meme-btn-secondary inline-flex items-center gap-1.5 text-xs py-2 px-3.5 cursor-pointer"
+            >
+              <span>👀 直接看揭曉結果</span>
+              <span id="intro-participant-count" class="font-mono-code bg-[#0055FF] text-white px-1.5 py-0.5 text-[11px]">0人</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+    <!-- ==================== 2. BLIND QUIZ GAMEPLAY SCREEN ==================== -->
     <section id="screen-quiz" class="hidden animate-screen">
-      <!-- Top Progress & Live Score Bar -->
-      <div class="mb-4 px-0.5">
-        <div class="flex items-center justify-between text-xs font-black mb-2">
-          <span id="round-counter" class="font-mono-num bg-[#BAE6FD] px-3.5 py-1 rounded-full border-2 border-[#1E293B] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+      <!-- Top Progress & Quick Stage Jumper -->
+      <div class="mb-3 space-y-2">
+        <div class="flex items-center justify-between text-xs font-black">
+          <span class="px-2.5 py-1 bg-[#FFE600] border-2 border-[#111111] shadow-[2px_2px_0_#111111]" id="round-counter">
             STAGE 1 / 5
           </span>
-          <span id="live-score-badge" class="font-mono-num bg-[#FEF08A] px-3.5 py-1 rounded-full border-2 border-[#1E293B] text-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-            ⭐ 得分：0 / 15
+          <span class="px-2.5 py-1 bg-[#111111] text-[#FFE600] font-mono-code">
+            🙈 盲猜鎖定中
           </span>
         </div>
-        <!-- Cute Energy / Candy Progress Bar -->
-        <div class="w-full h-4 bg-white rounded-full border-2 border-[#1E293B] p-0.5 shadow-[2px_2px_0px_#1E293B] overflow-hidden">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-[#FDA4AF] via-[#FACC15] to-[#34D399] rounded-full transition-all duration-300" style="width: 20%"></div>
+
+        <!-- Retro Segmented Progress Bar -->
+        <div class="w-full h-3.5 bg-white border-2 border-[#111111] p-0.5 shadow-[2px_2px_0_#111111]">
+          <div id="progress-bar" class="h-full bg-[#0055FF] transition-all duration-200" style="width: 20%;"></div>
+        </div>
+
+        <!-- Stage Jumper Tabs (1-5) -->
+        <div id="stage-jumper-pills" class="grid grid-cols-5 gap-1.5 pt-0.5">
+          <!-- Dynamically injected -->
         </div>
       </div>
 
-      <!-- Stage Question Card -->
-      <div class="kawaii-card p-5 sm:p-7">
-        <!-- Category Header -->
-        <div class="inline-block bg-[#FECDD3] px-3 py-1 rounded-xl border-2 border-[#1E293B] text-xs font-black text-[#1E293B] mb-2">
-          🎯 辦公室都市傳說
-        </div>
-        <h2 id="stage-category" class="text-lg sm:text-xl font-black text-[#1E293B] mb-2.5 leading-snug">
-          第 1 關｜荒謬出包＆差點社死系
-        </h2>
-
-        <!-- Subtitle / Hint -->
-        <p id="stage-subtitle" class="text-xs sm:text-sm font-bold text-[#1E293B] bg-[#E0F2FE] border-2 border-[#1E293B] rounded-2xl px-3.5 py-2.5 mb-5">
-          提示：本關不限定真假數量，請選出你認為「是真的」事件！（可複選）
-        </p>
-
-        <!-- 3 Option Cards -->
-        <div id="options-container" class="space-y-3.5 mb-6">
-          <!-- Dynamically injected -->
-        </div>
-
-        <!-- Stage Commentary Box (Hidden until locked in) -->
-        <div id="reveal-panel" class="hidden mb-6 rounded-2xl bg-[#FFFBEB] border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] p-4 sm:p-5 animate-screen">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span id="round-result-tag" class="inline-flex items-center gap-1 px-3 py-1 rounded-xl text-xs font-black bg-[#FEF08A] border-2 border-[#1E293B] text-[#1E293B]">
-              本關猜對 3 / 3 項
-            </span>
-            <span id="round-truth-ratio" class="font-mono-num text-xs font-extrabold bg-white px-2.5 py-1 rounded-lg border border-[#1E293B] text-slate-700">
-              1 TRUE · 2 LIE
-            </span>
+      <!-- Main Stage Windows 98 Dialog -->
+      <div class="meme-window">
+        <div class="win98-titlebar alert">
+          <div class="flex items-center gap-1.5 truncate">
+            <span>⚠️</span>
+            <span class="truncate">BRAIN.EXE — 職場記憶驗證</span>
           </div>
-          <p id="round-commentary" class="text-sm sm:text-base text-[#1E293B] leading-relaxed font-bold">
-            <!-- Commentary injected via JS -->
-          </p>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="win98-ctrl-btn">?</span>
+            <span class="win98-ctrl-btn">✕</span>
+          </div>
         </div>
 
-        <!-- Action Button -->
-        <button
-          id="btn-action"
-          type="button"
-          class="kawaii-btn w-full py-4 px-6 rounded-2xl bg-[#FEF08A] hover:bg-[#FDE047] text-[#1E293B] font-black text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>鎖定答案・揭曉真相！</span>
-          <span>🔍✨</span>
-        </button>
+        <div class="p-4 sm:p-5 bg-white">
+          <!-- Stage Header -->
+          <div class="flex items-center gap-3 p-3 mb-4 bg-[#FFFBEB] border-2 border-[#111111] shadow-[3px_3px_0_#111111]">
+            <div class="w-12 h-12 shrink-0 bg-[#FFE600] border-2 border-[#111111] flex flex-col items-center justify-center font-impact text-lg leading-none rotate-[-3deg]">
+              <span>???</span>
+              <span class="text-[10px] font-mono-code font-bold mt-0.5">SUS</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 id="stage-category" class="text-base sm:text-lg font-black text-[#111111] leading-snug">
+                第 1 關：荒謬事蹟
+              </h2>
+              <p class="text-xs font-bold text-[#0055FF] mt-0.5">
+                勾選你認為「是真的」選項（可複選 / 可全選 / 可全不選）
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Option Meme Cards -->
+          <div id="options-container" class="space-y-3 mb-5">
+            <!-- Dynamically injected -->
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="flex items-center gap-2.5">
+            <button
+              id="btn-prev-stage"
+              type="button"
+              class="meme-btn-secondary py-3 px-4 text-sm shrink-0 cursor-pointer"
+            >
+              ← 上一關
+            </button>
+            <button
+              id="btn-next-stage"
+              type="button"
+              class="meme-btn-primary flex-1 py-3 px-5 text-sm sm:text-base flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>下一關 →</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 3. RESULT & FAREWELL SCREEN ==================== -->
-    <section id="screen-result" class="hidden animate-screen">
-      <!-- Submit to Leaderboard Box -->
-      <div class="kawaii-card-sm bg-[#FFFBEB] p-4 sm:p-5 mb-4">
-        <div class="flex items-center justify-between mb-2">
-          <label for="result-nickname-input" class="text-xs sm:text-sm font-black text-[#1E293B] flex items-center gap-1.5">
-            <span>🏆 登錄成績到即時排行榜</span>
-          </label>
-          <span id="submit-status-pill" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#FECDD3] border border-[#1E293B] text-[#1E293B]">
-            尚未登錄
-          </span>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input
-            type="text"
-            id="result-nickname-input"
-            maxlength="18"
-            placeholder="輸入你的可愛名字或綽號..."
-            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-[#1E293B] bg-white text-sm font-bold text-[#1E293B] placeholder-slate-400 focus:outline-none focus:bg-[#FEF9C3]"
-          />
-          <button
-            id="btn-submit-leaderboard"
-            type="button"
-            class="kawaii-btn px-5 py-2.5 rounded-xl bg-[#FDA4AF] hover:bg-[#FB7185] text-[#1E293B] font-black text-sm shrink-0 cursor-pointer"
-          >
-            送出成績 🚀
-          </button>
-        </div>
-      </div>
-
-      <!-- Screenshot-Friendly Kawaii Polaroid Certificate Card -->
-      <div id="certificate-card" class="kawaii-card relative p-6 sm:p-8 overflow-visible">
-        <!-- Cute Pastel Washi Tape -->
-        <div class="washi-pastel w-28 h-6 mx-auto -mt-9 mb-4 rounded-md transform rotate-1 shadow-xs"></div>
-
-        <!-- Header Tag -->
-        <div class="text-center mb-3">
-          <span class="inline-block px-4 py-1 rounded-full text-xs font-black tracking-wide bg-[#E0F2FE] text-[#1E293B] border-2 border-[#1E293B]">
-            🎀 職場版：真真假假大解密・認證小卡
-          </span>
-        </div>
-
-        <!-- Player Name & Total Accuracy Score -->
-        <div class="text-center mb-5">
-          <p class="text-sm font-black text-slate-600 mb-1">
-            挑戰者：<span id="cert-player-name" class="text-[#1E293B] bg-[#FEF08A] px-2 py-0.5 rounded-lg border border-[#1E293B]">神秘同事</span>
-          </p>
-          <div class="font-mono-num inline-flex items-baseline justify-center gap-1 my-1.5">
-            <span id="cert-score" class="text-5xl sm:text-6xl font-extrabold text-[#FB7185] drop-shadow-[2px_2px_0px_#1E293B] tracking-tight">14</span>
-            <span class="text-xl font-extrabold text-slate-500">/ 15</span>
+    <!-- ==================== 3. NICKNAME SUBMIT GATE SCREEN ==================== -->
+    <section id="screen-submit-gate" class="hidden animate-screen">
+      <div class="meme-window">
+        <div class="win98-titlebar">
+          <div class="flex items-center gap-1.5">
+            <span>💾</span>
+            <span>SAVE_GUESSES.EXE</span>
           </div>
-          <p id="cert-accuracy-sub" class="text-xs font-black text-[#059669] mt-1">
-            總正確率 93% ・ 完美全對 4 / 5 關 🌟
-          </p>
+          <span class="win98-ctrl-btn">✕</span>
         </div>
 
-        <!-- Tier Title Box -->
-        <div class="bg-[#FFFDF9] rounded-2xl border-2 border-dashed border-[#1E293B] p-4 sm:p-5 text-center mb-5">
-          <div id="cert-tier-badge" class="inline-block px-4 py-1.5 rounded-xl bg-[#FEF08A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-[#1E293B] font-black text-base sm:text-lg mb-2.5">
-            機關通靈王 🔮
+        <div class="p-4 sm:p-6 bg-white">
+          <div class="text-center mb-4">
+            <div class="inline-block px-3 py-0.5 bg-[#FFE600] border-2 border-[#111111] text-xs font-black mb-2">
+              FINAL STEP
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-[#111111]">
+              輸入暱稱送出盲猜
+            </h2>
+            <p class="text-xs font-bold text-[#4B5563] mt-1">
+              鎖定紀錄後立刻公布正確答案與各關全對名單！
+            </p>
           </div>
-          <p id="cert-tier-desc" class="text-sm text-[#1E293B] leading-relaxed font-bold">
-            太神啦！連垃圾桶夾到手跟全真題都猜得到，快截圖找我領取離職感謝小禮！
-          </p>
-        </div>
 
-        <!-- 5 Stage Pills Breakdown -->
-        <div class="mb-5">
-          <p class="text-xs font-black text-slate-500 tracking-wider mb-2 text-center">✨ 各關卡偵破紀錄 ✨</p>
-          <div id="cert-round-pills" class="grid grid-cols-5 gap-1.5 text-center">
+          <!-- Concise Summary of Selections -->
+          <div id="gate-selection-summary" class="border-2 border-[#111111] bg-[#F3F4F6] p-3 mb-4 space-y-1.5 text-xs">
             <!-- Injected via JS -->
           </div>
+
+          <!-- Nickname Input -->
+          <div class="mb-4">
+            <input
+              type="text"
+              id="gate-nickname-input"
+              maxlength="18"
+              placeholder="輸入你的大名 / 綽號（必填）"
+              class="w-full px-3.5 py-3 bg-white border-3 border-[#111111] shadow-[3px_3px_0_#111111] text-base font-black text-[#111111] placeholder-[#9CA3AF] focus:outline-none focus:bg-[#FFFBEB]"
+            />
+          </div>
+
+          <div class="space-y-2.5">
+            <button
+              id="btn-submit-and-reveal"
+              type="button"
+              class="meme-btn-primary w-full py-3.5 px-6 text-base flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>🔒 鎖定盲猜並揭曉真相</span>
+            </button>
+
+            <button
+              id="btn-back-to-edit-answers"
+              type="button"
+              class="meme-btn-secondary w-full py-2.5 px-5 text-xs cursor-pointer"
+            >
+              ← 返回修改選項
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FINAL REVEAL SCREEN (ONLY ANSWERS & WINNERS) ==================== -->
+    <section id="screen-result" class="hidden animate-screen space-y-4">
+      <!-- Meme Banner Header -->
+      <div class="meme-window">
+        <div class="win98-titlebar">
+          <div class="flex items-center gap-1.5">
+            <span>🏆</span>
+            <span>TRUTH_REVEALED.EXE</span>
+          </div>
+          <span class="win98-ctrl-btn">✕</span>
         </div>
 
-        <!-- Warm Farewell Message Card -->
-        <div class="bg-[#ECFDF5] rounded-2xl border-2 border-[#1E293B] p-4 text-center">
-          <p class="text-xs font-black text-[#059669] mb-1">💌 離職前的小小告白</p>
-          <p id="cert-farewell-text" class="text-xs sm:text-sm text-[#1E293B] leading-relaxed font-bold">
-            感謝大家這段時間的照顧與包容，雖然離開這裡，但交情不會散，歡迎隨時約吃飯、喝咖啡！
-          </p>
+        <div class="p-4 sm:p-5 bg-[#111111] text-center relative overflow-hidden">
+          <div class="font-impact text-2xl sm:text-3xl text-[#FFE600] tracking-wider drop-shadow-[2px_2px_0_#FF2A55]">
+            MISSION PASSED! +RESPECT
+          </div>
+          <div class="mt-2 inline-block px-3.5 py-1 bg-white text-[#111111] border-2 border-[#FFE600] text-sm sm:text-base font-black">
+            真相公布 ＆ 各關全對名單
+          </div>
         </div>
       </div>
 
-      <!-- Share & Replay Buttons -->
-      <div class="mt-5 space-y-3">
-        <button
-          id="btn-copy-result"
-          type="button"
-          class="kawaii-btn w-full py-4 px-5 rounded-2xl bg-[#A7F3D0] hover:bg-[#6EE7B7] text-[#1E293B] font-black text-base flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>📋 一鍵複製戰績（貼回 LINE 群組）</span>
-        </button>
+      <!-- 5 Rounds Truths & Per-Round Winners List -->
+      <div id="truth-reveal-list" class="space-y-4">
+        <!-- Dynamically populated -->
+      </div>
 
+      <!-- Bottom Navigation & Host Reset -->
+      <div class="pt-1 space-y-2.5">
         <button
           id="btn-restart"
           type="button"
-          class="kawaii-btn w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-slate-50 text-[#1E293B] font-black text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
+          class="meme-btn-secondary w-full py-3 px-5 text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
         >
-          <span>🔄 再玩一次</span>
+          <span>🔄 重新挑戰</span>
         </button>
-      </div>
 
-      <!-- ==================== LIVE SHARED LEADERBOARD ==================== -->
-      <div id="leaderboard-section" class="kawaii-card mt-6 p-5 sm:p-6">
-        <div class="flex items-center justify-between mb-4 pb-3 border-b-2 border-slate-100">
-          <div>
-            <h3 class="text-base sm:text-lg font-black text-[#1E293B] flex items-center gap-1.5">
-              <span>🏅 即時懂我排行榜</span>
-            </h3>
-            <p id="lb-sync-status" class="text-[11px] font-bold text-slate-500 mt-0.5">
-              🔄 正在同步雲端排行榜...
-            </p>
-          </div>
-          <span id="lb-total-participants" class="font-mono-num text-xs font-black px-3 py-1 rounded-full bg-[#FEF08A] text-[#1E293B] border-2 border-[#1E293B]">
-            共 0 位參賽者
-          </span>
-        </div>
-
-        <!-- Leaderboard List Container -->
-        <div id="leaderboard-list" class="space-y-2.5">
-          <!-- Dynamically populated -->
-        </div>
-
-        <!-- Discreet Admin Reset Footer -->
-        <div class="mt-5 pt-3 border-t-2 border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-400">
-          <span>同分依登錄時間先後排序</span>
+        <div class="flex justify-center pt-1">
           <button
             id="btn-open-admin-reset"
             type="button"
-            class="hover:text-[#E11D48] font-bold transition cursor-pointer"
+            class="text-xs font-bold text-[#4B5563] hover:text-[#111111] underline cursor-pointer"
           >
             🔒 主辦人清空紀錄
           </button>
@@ -508,122 +432,204 @@
   </main>
 
   <!-- Footer -->
-  <footer class="relative z-10 mt-6 text-center text-xs font-bold text-slate-500">
-    🎀 職場版：真真假假大解密 ・ 祝福未來一切順心 🎀
+  <footer class="relative z-10 mt-6 text-center text-xs font-mono-code font-bold text-[#4B5563]">
+    FAREWELL_MEME_QUIZ // NO_CAP_EDITION
   </footer>
 
-  <!-- ==================== PEEK LEADERBOARD MODAL (FROM INTRO) ==================== -->
-  <div id="peek-lb-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="kawaii-card w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="p-5 border-b-2 border-[#1E293B] flex items-center justify-between bg-[#FEF9C3]">
-        <div>
-          <h3 class="font-black text-[#1E293B] text-lg">🏅 目前懂我排行榜</h3>
-          <p id="peek-lb-subtitle" class="text-xs font-bold text-slate-600">看看已經有哪些同事來挑戰過了！</p>
+  <!-- ==================== HOST PEEK PASSWORD MODAL ==================== -->
+  <div id="host-peek-modal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+    <div class="meme-window w-full max-w-sm">
+      <div class="win98-titlebar">
+        <span>👀 HOST_PEEK.EXE</span>
+        <button id="btn-cancel-host-peek" type="button" class="win98-ctrl-btn cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 bg-white space-y-3.5">
+        <div class="text-center">
+          <h3 class="font-black text-lg text-[#111111]">直接查看揭曉結果</h3>
+          <p class="text-xs font-bold text-[#4B5563] mt-1">
+            輸入密碼（預設 <span class="font-mono-code bg-[#FFE600] px-1 border border-[#111111]">8888</span>）或先去盲猜
+          </p>
         </div>
-        <button id="btn-close-peek-lb" type="button" class="w-9 h-9 rounded-full bg-white border-2 border-[#1E293B] hover:bg-rose-100 text-[#1E293B] font-black flex items-center justify-center cursor-pointer">
-          ✕
-        </button>
-      </div>
-      <div id="peek-lb-list" class="p-5 overflow-y-auto space-y-2.5 bg-[#FFFDF9]">
-        <!-- Dynamically populated -->
-      </div>
-      <div class="p-4 border-t-2 border-[#1E293B] bg-white flex items-center justify-between">
-        <button id="btn-peek-admin-reset" type="button" class="text-[11px] font-bold text-slate-400 hover:text-[#E11D48] cursor-pointer">
-          🔒 主辦人清空紀錄
-        </button>
-        <button id="btn-peek-start" type="button" class="kawaii-btn px-5 py-2 rounded-xl bg-[#A7F3D0] text-[#1E293B] font-black text-xs sm:text-sm cursor-pointer">
-          我也要挑戰 🚀
-        </button>
+        <input
+          type="password"
+          id="host-peek-passcode-input"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="8888"
+          class="w-full px-4 py-2.5 bg-white border-3 border-[#111111] text-center font-mono-code text-lg font-black tracking-widest text-[#111111] focus:outline-none focus:bg-[#FFFBEB]"
+        />
+        <div class="flex gap-2">
+          <button id="btn-peek-play-instead" type="button" class="meme-btn-secondary flex-1 py-2 text-xs cursor-pointer">
+            先去盲猜
+          </button>
+          <button id="btn-confirm-host-peek" type="button" class="meme-btn-primary flex-1 py-2 text-sm cursor-pointer">
+            確認查看
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== ADMIN RESET PASSCODE MODAL ==================== -->
-  <div id="admin-reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="kawaii-card w-full max-w-sm p-6 space-y-4">
-      <div class="text-center">
-        <div class="w-12 h-12 rounded-2xl bg-[#FECDD3] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-[#1E293B] flex items-center justify-center text-2xl mx-auto mb-2.5">
-          🧹
-        </div>
-        <h3 class="font-black text-lg text-[#1E293B]">清空排行榜測試紀錄</h3>
-        <p class="text-xs font-bold text-slate-500 mt-1">
-          請輸入主辦人密碼（預設：<span class="font-mono-num font-extrabold text-[#1E293B]">8888</span>）以清除所有參賽者分數。
-        </p>
+  <div id="admin-reset-modal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+    <div class="meme-window w-full max-w-sm">
+      <div class="win98-titlebar alert">
+        <span>🧹 ADMIN_WIPE.EXE</span>
+        <span class="win98-ctrl-btn">✕</span>
       </div>
-      <input
-        type="password"
-        id="admin-passcode-input"
-        inputmode="numeric"
-        maxlength="10"
-        placeholder="輸入密碼 8888"
-        class="w-full px-4 py-3 rounded-xl border-2 border-[#1E293B] bg-[#FFFDF9] text-center font-mono-num text-lg font-extrabold tracking-widest focus:outline-none focus:bg-[#FEF9C3]"
-      />
-      <div class="flex gap-2.5">
-        <button id="btn-cancel-admin-reset" type="button" class="kawaii-btn flex-1 py-2.5 rounded-xl bg-white text-[#1E293B] font-black text-sm cursor-pointer">
-          取消
-        </button>
-        <button id="btn-confirm-admin-reset" type="button" class="kawaii-btn flex-1 py-2.5 rounded-xl bg-[#FDA4AF] hover:bg-[#FB7185] text-[#1E293B] font-black text-sm cursor-pointer">
-          確認清空
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== CUSTOMIZER MODAL ==================== -->
-  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="kawaii-card w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="p-5 border-b-2 border-[#1E293B] flex items-center justify-between bg-[#E0F2FE]">
-        <div>
-          <h3 class="font-black text-[#1E293B] text-lg">✏️ 自訂題目與離職結語</h3>
-          <p class="text-xs font-bold text-slate-600">修改後會自動儲存於瀏覽器中（可隨時恢復預設）</p>
+      <div class="p-5 bg-white space-y-3.5">
+        <div class="text-center">
+          <h3 class="font-black text-lg text-[#111111]">清空作答名單</h3>
+          <p class="text-xs font-bold text-[#4B5563] mt-1">
+            輸入密碼（預設 <span class="font-mono-code bg-[#FFE600] px-1 border border-[#111111]">8888</span>）清除所有紀錄
+          </p>
         </div>
-        <button id="btn-close-editor" type="button" class="w-9 h-9 rounded-full bg-white border-2 border-[#1E293B] hover:bg-rose-100 text-[#1E293B] font-black flex items-center justify-center cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <div id="editor-body" class="p-5 overflow-y-auto space-y-5 text-sm bg-[#FFFDF9]">
-        <!-- Farewell Message Edit -->
-        <div>
-          <label class="block font-black text-[#1E293B] mb-1.5">💌 結算畫面離職結語</label>
-          <textarea id="edit-farewell" rows="2" class="w-full p-3 rounded-xl border-2 border-[#1E293B] bg-white text-[#1E293B] font-bold focus:outline-none focus:bg-[#FEF9C3]"></textarea>
+        <input
+          type="password"
+          id="admin-passcode-input"
+          inputmode="numeric"
+          maxlength="10"
+          placeholder="8888"
+          class="w-full px-4 py-2.5 bg-white border-3 border-[#111111] text-center font-mono-code text-lg font-black tracking-widest text-[#111111] focus:outline-none focus:bg-[#FFFBEB]"
+        />
+        <div class="flex gap-2">
+          <button id="btn-cancel-admin-reset" type="button" class="meme-btn-secondary flex-1 py-2 text-sm cursor-pointer">
+            取消
+          </button>
+          <button id="btn-confirm-admin-reset" type="button" class="meme-btn-primary flex-1 py-2 text-sm cursor-pointer">
+            確認清空
+          </button>
         </div>
-
-        <!-- Stages Editor Container -->
-        <div id="editor-stages-container" class="space-y-4">
-          <!-- Injected via JS -->
-        </div>
-      </div>
-
-      <div class="p-4 border-t-2 border-[#1E293B] bg-white flex items-center justify-between gap-2">
-        <button id="btn-reset-default" type="button" class="px-3.5 py-2 rounded-xl text-xs font-black text-slate-600 hover:bg-slate-100 border-2 border-slate-300 transition cursor-pointer">
-          恢復預設題庫
-        </button>
-        <button id="btn-save-editor" type="button" class="kawaii-btn px-5 py-2 rounded-xl bg-[#A7F3D0] text-[#1E293B] font-black text-sm cursor-pointer">
-          儲存並套用 ✅
-        </button>
       </div>
     </div>
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
-    <div id="toast-msg" class="bg-[#FEF08A] text-[#1E293B] border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] text-xs sm:text-sm font-black px-5 py-3 rounded-full flex items-center gap-2">
-      <span>✅ 已複製到剪貼簿！</span>
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-msg" class="bg-[#FFE600] text-[#111111] border-3 border-[#111111] shadow-[4px_4px_0_#111111] text-xs font-black px-4 py-2">
+      ✅ 完成！
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const STORAGE_KEY = "farewell_quiz_data_v3";
-    const LOCAL_LB_KEY = "workplace_truths_lies_leaderboard_v1";
-    const SESSION_PLAYER_KEY = "workplace_truths_lies_player_id";
+  <script>
+    const STORAGE_KEY = "farewell_meme_entries_v6";
+    const SESSION_PLAYER_KEY = "farewell_meme_player_v6";
     const ADMIN_PASSCODE = "8888";
 
-    // Generate or retrieve persistent player session ID
+    // Exact 5-Round Question Bank (Do Not Alter)
+    const QUIZ_STAGES = [
+      {
+        id: "stage_1",
+        category: "第 1 關：荒謬事蹟",
+        hint: "本關：1 真 2 假",
+        options: [
+          {
+            id: "s1_1",
+            text: "新人時期協助開會，主管對我比了「向上」的手勢，我直接跑回辦公室座位辦公。",
+            isTrue: true
+          },
+          {
+            id: "s1_2",
+            text: "某次太好奇中間鐵櫃上的神秘保溫瓶裝什麼，偷偷打開又默默蓋回去。",
+            isTrue: false
+          },
+          {
+            id: "s1_3",
+            text: "把抱怨工作的訊息，傳到有主管在的群組。",
+            isTrue: false
+          }
+        ]
+      },
+      {
+        id: "stage_2",
+        category: "第 2 關：為了使命必達的日常",
+        hint: "本關：2 真 1 假",
+        options: [
+          {
+            id: "s2_1",
+            text: "疫情期間權益網站莫名狂掛掉，半夜急著找廠商找不到人，最後直接殺去廠商經理的個人直播底下留言：「求救，網站掛了！」",
+            isTrue: true
+          },
+          {
+            id: "s2_2",
+            text: "開標後評選會議在即，為了寫工作小組報告，把 3 家廠商的投標文件扛回家，一夜寫完。",
+            isTrue: true
+          },
+          {
+            id: "s2_3",
+            text: "為了趕在一大早把會議資料送到活動現場，前一天晚上就把資料準備好。",
+            isTrue: false
+          }
+        ]
+      },
+      {
+        id: "stage_3",
+        category: "第 3 關：這些年遇到的奇葩插曲",
+        hint: "本關：2 真 1 假",
+        options: [
+          {
+            id: "s3_1",
+            text: "曾經因為採購系統資料被誤覆蓋，對方只回了一句：「嘿嘿，窩不知道改了哪裡」，讓我當場氣到差點吐血。",
+            isTrue: true
+          },
+          {
+            id: "s3_2",
+            text: "出國旅遊遇到日夜顛倒的時差，半夜接到好幾通跨海電話以為機關出大事，結果只是問我：「飲料要點什麼？去冰會有小碎冰可以接受嗎？」",
+            isTrue: true
+          },
+          {
+            id: "s3_3",
+            text: "朋友在交友軟體上認識署裡面的同事，交換私密照片還約了跑。",
+            isTrue: false
+          }
+        ]
+      },
+      {
+        id: "stage_4",
+        category: "第 4 關：最印象深刻的「震撼教育」",
+        hint: "本關：3 真 0 假！",
+        options: [
+          {
+            id: "s4_1",
+            text: "某位長官曾經邊氣邊摔我的筆，激動大喊：「氣心路命）！」",
+            isTrue: true
+          },
+          {
+            id: "s4_2",
+            text: "被長官吐槽：「運氣這麼衰，做採購，可憐哪！」",
+            isTrue: true
+          },
+          {
+            id: "s4_3",
+            text: "長官：「要有判斷力，如果長官要你去死呢？你會去嗎？」",
+            isTrue: true
+          }
+        ]
+      },
+      {
+        id: "stage_5",
+        category: "第 5 關：真正的離職原因大解密",
+        hint: "本關：1 真 2 假",
+        options: [
+          {
+            id: "s5_1",
+            text: "因為家人因素，再加上曾經被同事用垃圾桶蓋子夾到手，決定好好休息一陣子。",
+            isTrue: true
+          },
+          {
+            id: "s5_2",
+            text: "準備專心備孕迎接重生的巴菲特。",
+            isTrue: false
+          },
+          {
+            id: "s5_3",
+            text: "婚姻關係緊張，家人想拆散感情。",
+            isTrue: false
+          }
+        ]
+      }
+    ];
+
     function getOrCreatePlayerSessionId() {
       try {
         let id = localStorage.getItem(SESSION_PLAYER_KEY);
@@ -641,16 +647,9 @@
 
     const myEntryId = getOrCreatePlayerSessionId();
 
-    // Shared Leaderboard State
-    let leaderboardEntries = [];
-    let useCloudLeaderboard = false;
-    let db = null;
-    let currentUser = null;
-    const appId = typeof __app_id !== "undefined" ? __app_id : "farewell-truths-lies-app";
-
-    function loadLocalLeaderboard() {
+    function loadLocalEntries() {
       try {
-        const raw = localStorage.getItem(LOCAL_LB_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) return parsed;
@@ -659,275 +658,54 @@
       return [];
     }
 
-    function saveLocalLeaderboard(entries) {
+    function saveLocalEntries(entries) {
       try {
-        localStorage.setItem(LOCAL_LB_KEY, JSON.stringify(entries));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
       } catch (e) {}
     }
 
-    function sortLeaderboard(entries) {
-      return [...entries].sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        return (a.submittedAt || 0) - (b.submittedAt || 0);
-      });
+    function sortEntries(entries) {
+      return [...entries].sort((a, b) => (a.submittedAt || 0) - (b.submittedAt || 0));
     }
 
-    async function initLeaderboardSync() {
-      leaderboardEntries = sortLeaderboard(loadLocalLeaderboard());
-      renderAllLeaderboards();
+    let participantEntries = sortEntries(loadLocalEntries());
 
-      if (typeof __firebase_config !== "undefined" && __firebase_config) {
-        try {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          const auth = getAuth(app);
-          db = getFirestore(app);
-
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
-          }
-
-          if (currentUser) {
-            useCloudLeaderboard = true;
-            const lbColRef = collection(db, "artifacts", appId, "public", "data", "leaderboard");
-            onSnapshot(
-              lbColRef,
-              (snapshot) => {
-                const cloudItems = [];
-                snapshot.forEach((docSnap) => {
-                  const data = docSnap.data();
-                  if (data && typeof data.name === "string" && typeof data.score === "number") {
-                    cloudItems.push({ id: docSnap.id, ...data });
-                  }
-                });
-                leaderboardEntries = sortLeaderboard(cloudItems);
-                saveLocalLeaderboard(leaderboardEntries);
-                renderAllLeaderboards();
-              },
-              (err) => {
-                console.warn("Firestore snapshot error, falling back to local mode:", err);
-                useCloudLeaderboard = false;
-                renderAllLeaderboards();
-              }
-            );
-          }
-        } catch (err) {
-          console.warn("Cloud leaderboard unavailable, using local storage:", err);
-          useCloudLeaderboard = false;
-          renderAllLeaderboards();
-        }
-      } else {
-        useCloudLeaderboard = false;
-        renderAllLeaderboards();
-      }
-    }
-
-    // Exact 5 Stages customized dataset (Preserved word-for-word)
-    const DEFAULT_GAME_DATA = {
-      farewellText: "感謝大家這段時間的照顧與包容，雖然離開這裡，但交情不會散，歡迎隨時約吃飯、喝咖啡！",
-      stages: [
-        {
-          id: 1,
-          category: "第 1 關｜荒謬出包＆差點社死系",
-          subtitle: "提示：本關不限定真假數量，請選出你認為「是真的」事件！（可複選）",
-          commentary: "1 是真的！當時主管在台上一直比向上，我一頭霧水以為要我先回座位，就真的默默飄回辦公室繼續辦公，後來才知道是要我關掉投影幕上方的電燈（現場我可以還原那個手勢！）。至於偷聞保溫瓶跟傳錯群組都是編的啦～",
-          options: [
-            {
-              id: "s1_1",
-              isTrue: true,
-              text: "新人時期協助開會，主管對我比了「向上」的手勢，我以為叫我先回去，直接跑回辦公室座位辦公，結果主管的意思是「幫我把投影上方的電燈關掉」。"
-            },
-            {
-              id: "s1_2",
-              isTrue: false,
-              text: "某次太好奇中間鐵櫃上的神秘保溫瓶裝什麼，偷偷打開聞發現是咖啡，又默默蓋回去。"
-            },
-            {
-              id: "s1_3",
-              isTrue: false,
-              text: "曾經把要傳給朋友抱怨工作的訊息，差點傳到有主管在的群組。"
-            }
-          ]
-        },
-        {
-          id: 2,
-          category: "第 2 關｜為了使命必達的拚命日常",
-          subtitle: "提示：為了把業務扛起來，到底可以有多拚？（可複選）",
-          commentary: "1 和 2 都是血淚真事！為了救網站半夜衝去經理直播刷留言「網站掛了」，還有扛 3 家評選文件回家寫到凌晨兩三點都是真實發生過的。第 3 個才是假的～",
-          options: [
-            {
-              id: "s2_1",
-              isTrue: true,
-              text: "疫情期間權益網站莫名狂掛掉，半夜急著找廠商找不到人，最後直接殺去廠商經理的個人直播底下留言：「求救，網站掛了！」"
-            },
-            {
-              id: "s2_2",
-              isTrue: true,
-              text: "開標後評選會議在即，為了寫工作小組報告，把 3 家廠商的厚重文件全部扛回家，一路寫到凌晨 2、3 點。"
-            },
-            {
-              id: "s2_3",
-              isTrue: false,
-              text: "為了趕在一大早把會議資料送到活動現場，前一天晚上就把資料準備好。"
-            }
-          ]
-        },
-        {
-          id: 3,
-          category: "第 3 關｜那些年遇到的奇葩插曲",
-          subtitle: "提示：辦公室裡每天都有意想不到的劇情上演...（可複選）",
-          commentary: "被「嘿嘿窩不知道」氣到內傷，以及出國時差半夜被跨海奪命連環扣問「去冰有小碎冰可以嗎」全都是真的！第 3 個交友軟體八卦是放出來釣魚的假消息，大家是不是差點信以為真？",
-          options: [
-            {
-              id: "s3_1",
-              isTrue: true,
-              text: "曾經因為採購系統資料被誤覆蓋，對方只回了一句：「嘿嘿，窩不知道改了哪裡」，讓我當場氣到差點吐血。"
-            },
-            {
-              id: "s3_2",
-              isTrue: true,
-              text: "出國旅遊遇到日夜顛倒的時差，半夜接到好幾通跨海電話以為機關出大事，結果只是問我：「飲料要點什麼？去冰會有小碎冰可以接受嗎？」"
-            },
-            {
-              id: "s3_3",
-              isTrue: false,
-              text: "朋友在交友軟體上認識署裡面的同事，交換私密照片還約了跑。"
-            }
-          ]
-        },
-        {
-          id: 4,
-          category: "第 4 關｜最印象深刻的「震撼教育」",
-          subtitle: "提示：深呼吸，猜猜看哪幾句話真的發生在我身上？（可複選）",
-          commentary: "大反轉——這關 3 個全！部！都！是！真！的！摔筆喊氣心路命、被吐槽做採購很衰，還有那句經典靈魂拷問，全都是我親身經歷過的職場震撼教育，抗壓性就是這樣練出來的！",
-          options: [
-            {
-              id: "s4_1",
-              isTrue: true,
-              text: "某位長官曾經邊氣邊摔我的筆，激動大喊：「氣心路命）！」"
-            },
-            {
-              id: "s4_2",
-              isTrue: true,
-              text: "曾經被吐槽：「你手氣怎麼這麼背、很衰，做採購可憐哪！」"
-            },
-            {
-              id: "s4_3",
-              isTrue: true,
-              text: "曾經被靈魂拷問：「你這麼乖，如果長官要你去死呢？你會去嗎？」"
-            }
-          ]
-        },
-        {
-          id: 5,
-          category: "第 5 關｜真正的離職原因大解密",
-          subtitle: "提示：壓軸題！大家最關心的離職真相到底是哪一個？（可複選）",
-          commentary: "恭喜揭曉最終真相！只有 1 是真的——除了家人因素之外，被垃圾桶蓋子夾到手這件事荒謬到大家一定以為是假的，但它真的是壓垮我的奇葩日常之一！備孕跟婚姻緊張通通都是煙霧彈啦～",
-          options: [
-            {
-              id: "s5_1",
-              isTrue: true,
-              text: "因為家人因素，再加上曾經被同事用垃圾桶蓋子夾到手，決定好好休息一陣子。"
-            },
-            {
-              id: "s5_2",
-              isTrue: false,
-              text: "準備回家專心備孕、生小寶寶。"
-            },
-            {
-              id: "s5_3",
-              isTrue: false,
-              text: "婚姻關係緊張，需要回家好好拆散感情。"
-            }
-          ]
-        }
-      ]
-    };
-
-    function cloneData(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    // Load saved custom data from localStorage if available
-    function loadGameData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.stages) && parsed.stages.length === 5) {
-            return parsed;
-          }
-        }
-      } catch (e) {
-        console.warn("Unable to read localStorage:", e);
-      }
-      return cloneData(DEFAULT_GAME_DATA);
-    }
-
-    let gameData = loadGameData();
-
-    // Runtime state
     let state = {
-      playerName: "神秘同事",
+      playerName: "",
       currentStageIndex: 0,
-      selectedIds: new Set(),
-      isRevealed: false,
-      totalScore: 0,
-      roundScores: []
+      stageSelections: [[], [], [], [], []]
     };
 
     // DOM Elements
     const screenIntro = document.getElementById("screen-intro");
     const screenQuiz = document.getElementById("screen-quiz");
+    const screenSubmitGate = document.getElementById("screen-submit-gate");
     const screenResult = document.getElementById("screen-result");
 
-    const introNicknameInput = document.getElementById("intro-nickname-input");
-    const introLbCount = document.getElementById("intro-lb-count");
-
+    const introParticipantCount = document.getElementById("intro-participant-count");
     const roundCounter = document.getElementById("round-counter");
-    const liveScoreBadge = document.getElementById("live-score-badge");
     const progressBar = document.getElementById("progress-bar");
+    const stageJumperPills = document.getElementById("stage-jumper-pills");
     const stageCategory = document.getElementById("stage-category");
-    const stageSubtitle = document.getElementById("stage-subtitle");
     const optionsContainer = document.getElementById("options-container");
-    const revealPanel = document.getElementById("reveal-panel");
-    const roundResultTag = document.getElementById("round-result-tag");
-    const roundTruthRatio = document.getElementById("round-truth-ratio");
-    const roundCommentary = document.getElementById("round-commentary");
-    const btnAction = document.getElementById("btn-action");
+    const btnPrevStage = document.getElementById("btn-prev-stage");
+    const btnNextStage = document.getElementById("btn-next-stage");
 
-    // Result Screen Elements
-    const resultNicknameInput = document.getElementById("result-nickname-input");
-    const submitStatusPill = document.getElementById("submit-status-pill");
-    const btnSubmitLeaderboard = document.getElementById("btn-submit-leaderboard");
-    const certPlayerName = document.getElementById("cert-player-name");
-    const certScore = document.getElementById("cert-score");
-    const certAccuracySub = document.getElementById("cert-accuracy-sub");
-    const certTierBadge = document.getElementById("cert-tier-badge");
-    const certTierDesc = document.getElementById("cert-tier-desc");
-    const certRoundPills = document.getElementById("cert-round-pills");
-    const certFarewellText = document.getElementById("cert-farewell-text");
+    const gateSelectionSummary = document.getElementById("gate-selection-summary");
+    const gateNicknameInput = document.getElementById("gate-nickname-input");
+    const btnSubmitAndReveal = document.getElementById("btn-submit-and-reveal");
 
-    // Leaderboard Elements
-    const lbSyncStatus = document.getElementById("lb-sync-status");
-    const lbTotalParticipants = document.getElementById("lb-total-participants");
-    const leaderboardList = document.getElementById("leaderboard-list");
-    const peekLbModal = document.getElementById("peek-lb-modal");
-    const peekLbSubtitle = document.getElementById("peek-lb-subtitle");
-    const peekLbList = document.getElementById("peek-lb-list");
+    const truthRevealList = document.getElementById("truth-reveal-list");
 
-    // Admin Reset Modal Elements
+    const hostPeekModal = document.getElementById("host-peek-modal");
+    const hostPeekPasscodeInput = document.getElementById("host-peek-passcode-input");
+
     const adminResetModal = document.getElementById("admin-reset-modal");
     const adminPasscodeInput = document.getElementById("admin-passcode-input");
 
-    // Editor Elements
-    const editorModal = document.getElementById("editor-modal");
-    const editFarewell = document.getElementById("edit-farewell");
-    const editorStagesContainer = document.getElementById("editor-stages-container");
+    function updateParticipantCountUI() {
+      introParticipantCount.textContent = `${participantEntries.length}人`;
+    }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -942,7 +720,7 @@
     }
 
     function switchScreen(target) {
-      [screenIntro, screenQuiz, screenResult].forEach(sec => sec.classList.add("hidden"));
+      [screenIntro, screenQuiz, screenSubmitGate, screenResult].forEach(sec => sec.classList.add("hidden"));
       target.classList.remove("hidden");
       target.classList.remove("animate-screen");
       void target.offsetWidth;
@@ -950,506 +728,367 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Start Challenge
     function startGame() {
-      const typedIntroName = introNicknameInput.value.trim();
-      if (typedIntroName) {
-        state.playerName = typedIntroName;
-      }
-
       state.currentStageIndex = 0;
-      state.selectedIds = new Set();
-      state.isRevealed = false;
-      state.totalScore = 0;
-      state.roundScores = [];
-
+      state.stageSelections = [[], [], [], [], []];
       renderStage();
       switchScreen(screenQuiz);
     }
 
-    // Render Current Stage
+    function renderStageJumperPills() {
+      stageJumperPills.innerHTML = "";
+      QUIZ_STAGES.forEach((_, idx) => {
+        const isCurrent = idx === state.currentStageIndex;
+        const selectedCount = state.stageSelections[idx].length;
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = isCurrent
+          ? "py-1 px-1 bg-[#FFE600] border-2 border-[#111111] shadow-[2px_2px_0_#111111] text-[#111111] font-mono-code font-black text-[11px] cursor-pointer"
+          : "py-1 px-1 bg-white border-2 border-[#111111] hover:bg-[#F3F4F6] text-[#111111] font-mono-code font-bold text-[11px] cursor-pointer";
+        pill.textContent = `Q${idx + 1}(${selectedCount}選)`;
+        pill.addEventListener("click", () => {
+          state.currentStageIndex = idx;
+          renderStage();
+        });
+        stageJumperPills.appendChild(pill);
+      });
+    }
+
     function renderStage() {
-      const stage = gameData.stages[state.currentStageIndex];
-      const totalStages = gameData.stages.length;
-      state.selectedIds.clear();
-      state.isRevealed = false;
+      const stage = QUIZ_STAGES[state.currentStageIndex];
+      const totalStages = QUIZ_STAGES.length;
+      const currentSelectedSet = new Set(state.stageSelections[state.currentStageIndex]);
 
       roundCounter.textContent = `STAGE ${state.currentStageIndex + 1} / ${totalStages}`;
-      liveScoreBadge.textContent = `⭐ 得分：${state.totalScore} / 15`;
       progressBar.style.width = `${((state.currentStageIndex + 1) / totalStages) * 100}%`;
+      renderStageJumperPills();
 
       stageCategory.textContent = stage.category;
-      stageSubtitle.textContent = stage.subtitle;
 
-      revealPanel.classList.add("hidden");
+      if (state.currentStageIndex === 0) {
+        btnPrevStage.classList.add("opacity-40", "pointer-events-none");
+      } else {
+        btnPrevStage.classList.remove("opacity-40", "pointer-events-none");
+      }
 
-      btnAction.className = "kawaii-btn w-full py-4 px-6 rounded-2xl bg-[#FEF08A] hover:bg-[#FDE047] text-[#1E293B] font-black text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer";
-      btnAction.innerHTML = `<span>鎖定答案・揭曉真相！</span><span>🔍✨</span>`;
+      const isLast = state.currentStageIndex === totalStages - 1;
+      if (isLast) {
+        btnNextStage.innerHTML = `<span>前往送出盲猜紀錄 →</span>`;
+      } else {
+        btnNextStage.innerHTML = `<span>下一關 →</span>`;
+      }
 
       optionsContainer.innerHTML = "";
-      const letters = ["A", "B", "C"];
-      const badgeColors = ["bg-[#BAE6FD]", "bg-[#FECDD3]", "bg-[#A7F3D0]"];
+      const letters = ["1", "2", "3"];
 
       stage.options.forEach((opt, idx) => {
+        const isSelected = currentSelectedSet.has(opt.id);
         const card = document.createElement("div");
         card.dataset.id = opt.id;
-        card.className = "option-card relative rounded-2xl bg-white p-4 sm:p-4.5 cursor-pointer select-none";
+        card.className = `meme-option p-3.5 sm:p-4 cursor-pointer select-none ${isSelected ? "selected" : ""}`;
 
         card.innerHTML = `
           <div class="flex items-start gap-3">
-            <div class="option-letter shrink-0 w-9 h-9 rounded-xl ${badgeColors[idx]} border-2 border-[#1E293B] text-[#1E293B] font-mono-num font-extrabold text-sm flex items-center justify-center mt-0.5 transition-transform">
+            <div class="option-letter shrink-0 w-8 h-8 ${isSelected ? "bg-[#0055FF] text-white" : "bg-[#111111] text-[#FFE600]"} border-2 border-[#111111] font-mono-code font-black text-sm flex items-center justify-center mt-0.5">
               ${letters[idx]}
             </div>
             <div class="flex-1">
-              <p class="text-sm sm:text-base text-[#1E293B] font-bold leading-relaxed">
+              <p class="text-sm sm:text-base text-[#111111] font-bold leading-relaxed">
                 ${escapeHtml(opt.text)}
               </p>
-              <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <span class="option-status-pill inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-600 transition-colors">
-                  🤍 點選認為「是真的」
+              <div class="mt-2.5 flex items-center justify-between">
+                <span class="option-status-pill inline-flex items-center gap-1.5 text-xs font-black px-2.5 py-0.5 border-2 border-[#111111] ${isSelected ? "bg-[#0055FF] text-white" : "bg-[#F3F4F6] text-[#4B5563]"}">
+                  ${isSelected ? "☑ 已選為真實" : "☐ 點選為真實"}
                 </span>
-                <span class="option-stamp-slot"></span>
               </div>
             </div>
           </div>
         `;
 
-        card.addEventListener("click", () => toggleOption(opt.id, idx, card));
+        card.addEventListener("click", () => toggleOption(opt.id, card));
         optionsContainer.appendChild(card);
       });
     }
 
-    // Toggle Card Selection
-    function toggleOption(optionId, idx, cardEl) {
-      if (state.isRevealed) return;
-
+    function toggleOption(optionId, cardEl) {
+      const currentArr = state.stageSelections[state.currentStageIndex];
+      const existingIdx = currentArr.indexOf(optionId);
       const letterEl = cardEl.querySelector(".option-letter");
       const statusPill = cardEl.querySelector(".option-status-pill");
-      const badgeColors = ["bg-[#BAE6FD]", "bg-[#FECDD3]", "bg-[#A7F3D0]"];
 
-      if (state.selectedIds.has(optionId)) {
-        state.selectedIds.delete(optionId);
+      if (existingIdx >= 0) {
+        currentArr.splice(existingIdx, 1);
         cardEl.classList.remove("selected");
-        letterEl.className = `option-letter shrink-0 w-9 h-9 rounded-xl ${badgeColors[idx]} border-2 border-[#1E293B] text-[#1E293B] font-mono-num font-extrabold text-sm flex items-center justify-center mt-0.5 transition-transform`;
-        statusPill.className = "option-status-pill inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-600 transition-colors";
-        statusPill.textContent = "🤍 點選認為「是真的」";
+        letterEl.className = "option-letter shrink-0 w-8 h-8 bg-[#111111] text-[#FFE600] border-2 border-[#111111] font-mono-code font-black text-sm flex items-center justify-center mt-0.5";
+        statusPill.className = "option-status-pill inline-flex items-center gap-1.5 text-xs font-black px-2.5 py-0.5 border-2 border-[#111111] bg-[#F3F4F6] text-[#4B5563]";
+        statusPill.textContent = "☐ 點選為真實";
       } else {
-        state.selectedIds.add(optionId);
+        currentArr.push(optionId);
         cardEl.classList.add("selected");
-        letterEl.className = "option-letter shrink-0 w-9 h-9 rounded-xl bg-[#FACC15] border-2 border-[#1E293B] text-[#1E293B] font-mono-num font-extrabold text-sm flex items-center justify-center mt-0.5 scale-105 transition-transform";
-        statusPill.className = "option-status-pill inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-full bg-[#FEF08A] border-2 border-[#1E293B] text-[#1E293B] transition-colors";
-        statusPill.textContent = "💖 已選為「是真的」";
+        letterEl.className = "option-letter shrink-0 w-8 h-8 bg-[#0055FF] text-white border-2 border-[#111111] font-mono-code font-black text-sm flex items-center justify-center mt-0.5";
+        statusPill.className = "option-status-pill inline-flex items-center gap-1.5 text-xs font-black px-2.5 py-0.5 border-2 border-[#111111] bg-[#0055FF] text-white";
+        statusPill.textContent = "☑ 已選為真實";
       }
+
+      renderStageJumperPills();
     }
 
-    // Lock In & Reveal Truth
-    function revealCurrentStage() {
-      state.isRevealed = true;
-      const stage = gameData.stages[state.currentStageIndex];
-      let earned = 0;
-      let trueCount = 0;
-
-      const cardEls = optionsContainer.querySelectorAll(".option-card");
-
-      stage.options.forEach((opt, idx) => {
-        if (opt.isTrue) trueCount++;
-        const selected = state.selectedIds.has(opt.id);
-        const isCorrect = (selected && opt.isTrue) || (!selected && !opt.isTrue);
-        if (isCorrect) earned++;
-
-        const cardEl = cardEls[idx];
-        cardEl.classList.remove("cursor-pointer", "selected");
-        cardEl.classList.add("cursor-default");
-
-        const statusPill = cardEl.querySelector(".option-status-pill");
-        const stampSlot = cardEl.querySelector(".option-stamp-slot");
-
-        if (opt.isTrue) {
-          cardEl.style.borderColor = "#1E293B";
-          cardEl.style.backgroundColor = "#ECFDF5";
-          cardEl.style.boxShadow = "4px 4px 0px #10B981";
-          stampSlot.innerHTML = `
-            <span class="stamp-badge inline-block px-3 py-1 rounded-full text-xs font-black bg-[#A7F3D0] text-[#1E293B]">
-              ✨ 真實事件 TRUE
-            </span>
-          `;
-        } else {
-          cardEl.style.borderColor = "#1E293B";
-          cardEl.style.backgroundColor = "#FFF1F2";
-          cardEl.style.boxShadow = "4px 4px 0px #FB7185";
-          stampSlot.innerHTML = `
-            <span class="stamp-badge inline-block px-3 py-1 rounded-full text-xs font-black bg-[#FECDD3] text-[#1E293B]">
-              💭 純屬虛構 LIE
-            </span>
-          `;
-        }
-
-        if (isCorrect) {
-          statusPill.className = "option-status-pill inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-full bg-white text-[#059669] border-2 border-[#059669]";
-          statusPill.textContent = selected ? "🎯 猜對啦！抓出真相" : "🎯 猜對啦！識破謊言";
-        } else {
-          statusPill.className = "option-status-pill inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-full bg-white text-[#E11D48] border-2 border-[#E11D48]";
-          statusPill.textContent = selected ? "💦 被騙啦！這是假的" : "💦 漏掉啦！這其實是真的";
-        }
-      });
-
-      state.totalScore += earned;
-      state.roundScores.push(earned);
-      liveScoreBadge.textContent = `⭐ 得分：${state.totalScore} / 15`;
-
-      const lieCount = stage.options.length - trueCount;
-      roundResultTag.textContent = earned === 3
-        ? `🎉 本關全對！獲得 3 / 3 分`
-        : `✨ 本關猜對 ${earned} / 3 項`;
-      roundTruthRatio.textContent = `${trueCount} TRUE · ${lieCount} LIE`;
-      roundCommentary.textContent = stage.commentary;
-
-      revealPanel.classList.remove("hidden");
-
-      const isLast = state.currentStageIndex === gameData.stages.length - 1;
-      btnAction.className = "kawaii-btn w-full py-4 px-6 rounded-2xl bg-[#A7F3D0] hover:bg-[#6EE7B7] text-[#1E293B] font-black text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer";
-      btnAction.innerHTML = isLast
-        ? `<span>查看最終戰績小卡 🎉</span>`
-        : `<span>前往下一關 →</span>`;
-
-      setTimeout(() => {
-        revealPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 100);
-    }
-
-    btnAction.addEventListener("click", () => {
-      if (!state.isRevealed) {
-        revealCurrentStage();
-      } else {
-        if (state.currentStageIndex < gameData.stages.length - 1) {
-          state.currentStageIndex++;
-          renderStage();
-        } else {
-          showFinalResult();
-        }
+    btnPrevStage.addEventListener("click", () => {
+      if (state.currentStageIndex > 0) {
+        state.currentStageIndex--;
+        renderStage();
       }
     });
 
-    // Show Result & Farewell Screen
-    function getTierInfo(score) {
-      if (score >= 13) {
-        return {
-          title: "機關通靈王 🔮",
-          badgeClass: "inline-block px-4 py-1.5 rounded-xl bg-[#FEF08A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-[#1E293B] font-black text-base sm:text-lg mb-2.5",
-          pillClass: "bg-[#FEF08A] text-[#1E293B] border border-[#1E293B]",
-          desc: "太神啦！連垃圾桶夾到手跟全真題都猜得到，快截圖找我領取離職感謝小禮！"
-        };
-      } else if (score >= 9) {
-        return {
-          title: "革命好戰友 🤝",
-          badgeClass: "inline-block px-4 py-1.5 rounded-xl bg-[#A7F3D0] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-[#1E293B] font-black text-base sm:text-lg mb-2.5",
-          pillClass: "bg-[#A7F3D0] text-[#1E293B] border border-[#1E293B]",
-          desc: "雖然中間有被煙霧彈釣魚騙到一兩題，但我們一起走過的革命情感是真的！"
-        };
+    btnNextStage.addEventListener("click", () => {
+      if (state.currentStageIndex < QUIZ_STAGES.length - 1) {
+        state.currentStageIndex++;
+        renderStage();
       } else {
-        return {
-          title: "神秘距離感 🕵️",
-          badgeClass: "inline-block px-4 py-1.5 rounded-xl bg-[#BAE6FD] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-[#1E293B] font-black text-base sm:text-lg mb-2.5",
-          pillClass: "bg-[#BAE6FD] text-[#1E293B] border border-[#1E293B]",
-          desc: "看來我平常在辦公室包袱太重、隱藏得太好了！離職前快來找我喝杯飲料聊聊天！"
-        };
+        openSubmitGate();
       }
-    }
+    });
 
-    function showFinalResult() {
-      const score = state.totalScore;
-      const accuracy = Math.round((score / 15) * 100);
-      const perfectCount = state.roundScores.filter(s => s === 3).length;
-      const tier = getTierInfo(score);
+    function openSubmitGate() {
+      const letters = ["1", "2", "3"];
+      gateNicknameInput.value = state.playerName || "";
 
-      resultNicknameInput.value = state.playerName === "神秘同事" ? "" : state.playerName;
-      certPlayerName.textContent = state.playerName;
-      certScore.textContent = score;
-      certAccuracySub.textContent = `總正確率 ${accuracy}% ・ 完美全對 ${perfectCount} / 5 關 🌟`;
-      certFarewellText.textContent = gameData.farewellText;
+      gateSelectionSummary.innerHTML = `<div class="font-black text-[#111111] mb-1">📋 你的盲猜紀錄：</div>`;
+      QUIZ_STAGES.forEach((stage, sIdx) => {
+        const chosenIds = new Set(state.stageSelections[sIdx]);
+        const chosenLetters = stage.options
+          .map((opt, oIdx) => (chosenIds.has(opt.id) ? letters[oIdx] : null))
+          .filter(Boolean);
 
-      submitStatusPill.textContent = "尚未登錄";
-      submitStatusPill.className = "text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#FECDD3] border border-[#1E293B] text-[#1E293B]";
-      btnSubmitLeaderboard.textContent = "送出成績 🚀";
-
-      certTierBadge.textContent = tier.title;
-      certTierBadge.className = tier.badgeClass;
-      certTierDesc.textContent = tier.desc;
-
-      // Render 5 stage breakdown pills
-      certRoundPills.innerHTML = "";
-      state.roundScores.forEach((pts, i) => {
-        const isPerfect = pts === 3;
-        const pill = document.createElement("div");
-        pill.className = isPerfect
-          ? "rounded-xl py-2 px-1 bg-[#A7F3D0] border-2 border-[#1E293B] text-[#1E293B]"
-          : "rounded-xl py-2 px-1 bg-slate-100 border-2 border-slate-300 text-slate-700";
-        pill.innerHTML = `
-          <div class="text-[10px] font-black">第${i + 1}關</div>
-          <div class="font-mono-num text-xs font-extrabold mt-0.5">${pts}/3${isPerfect ? "🌟" : ""}</div>
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between py-1 px-2.5 bg-white border border-[#111111]";
+        row.innerHTML = `
+          <span class="font-bold text-[#111111]">第 ${sIdx + 1} 關</span>
+          <span class="font-mono-code font-black ${chosenLetters.length > 0 ? "text-[#0055FF]" : "text-[#6B7280]"}">
+            ${chosenLetters.length > 0 ? `選「${chosenLetters.join("、")}」為真` : "全假（0 選）"}
+          </span>
         `;
-        certRoundPills.appendChild(pill);
+        gateSelectionSummary.appendChild(row);
       });
 
-      renderAllLeaderboards();
+      switchScreen(screenSubmitGate);
+    }
+
+    document.getElementById("btn-back-to-edit-answers").addEventListener("click", () => {
+      state.currentStageIndex = 0;
+      renderStage();
+      switchScreen(screenQuiz);
+    });
+
+    function computePerfectStages(selectionsByStage) {
+      const perfectStages = [];
+      QUIZ_STAGES.forEach((stage, sIdx) => {
+        const chosenSet = new Set(selectionsByStage[sIdx] || []);
+        const allRight = stage.options.every(opt => {
+          const picked = chosenSet.has(opt.id);
+          return (picked && opt.isTrue) || (!picked && !opt.isTrue);
+        });
+        if (allRight) {
+          perfectStages.push(sIdx + 1);
+        }
+      });
+      return perfectStages;
+    }
+
+    function submitAndRevealAll() {
+      const typedName = gateNicknameInput.value.trim();
+      if (!typedName) {
+        showToast("⚠️ 請先輸入你的大名或綽號！");
+        gateNicknameInput.focus();
+        return;
+      }
+
+      state.playerName = typedName;
+      const perfectStages = computePerfectStages(state.stageSelections);
+      const selectionsMap = {};
+      state.stageSelections.forEach((arr, idx) => {
+        selectionsMap[`s${idx + 1}`] = arr;
+      });
+
+      // Allow multiple entries if different names are entered on shared device; overwrite only if same name or same session
+      const entryRecordId = `${myEntryId}_${typedName}`;
+      const entryData = {
+        id: entryRecordId,
+        name: typedName,
+        perfectStages: perfectStages,
+        selectionsMap: selectionsMap,
+        submittedAt: Date.now()
+      };
+
+      const filtered = participantEntries.filter(
+        item => item.id !== entryRecordId && item.name !== typedName
+      );
+      filtered.push(entryData);
+      participantEntries = sortEntries(filtered);
+      saveLocalEntries(participantEntries);
+      updateParticipantCountUI();
+
+      openFinalRevealScreen(true);
+    }
+
+    btnSubmitAndReveal.addEventListener("click", submitAndRevealAll);
+
+    function openFinalRevealScreen(celebrate = false) {
+      renderTruthAndStageWinners();
       switchScreen(screenResult);
 
-      if (typeof confetti === "function") {
+      if (celebrate && typeof confetti === "function") {
         confetti({
           particleCount: 85,
           spread: 70,
-          colors: ["#FDA4AF", "#A7F3D0", "#FEF08A", "#BAE6FD"],
+          colors: ["#FFE600", "#0055FF", "#FF2A55", "#00E676"],
           origin: { y: 0.65 }
         });
       }
     }
 
-    // Live update nickname on certificate card
-    resultNicknameInput.addEventListener("input", (e) => {
-      const val = e.target.value.trim();
-      state.playerName = val || "神秘同事";
-      certPlayerName.textContent = state.playerName;
-      introNicknameInput.value = val;
-    });
+    function renderTruthAndStageWinners() {
+      const letters = ["1", "2", "3"];
+      truthRevealList.innerHTML = "";
 
-    // Submit score to Shared Leaderboard
-    async function submitScoreToLeaderboard() {
-      const typedName = resultNicknameInput.value.trim();
-      if (!typedName) {
-        showToast("⚠️ 請先輸入你的可愛名字或綽號再登錄喔！");
-        resultNicknameInput.focus();
-        return;
-      }
+      QUIZ_STAGES.forEach((stage, sIdx) => {
+        const stageNum = sIdx + 1;
 
-      state.playerName = typedName;
-      certPlayerName.textContent = typedName;
-      introNicknameInput.value = typedName;
+        const stageWinners = participantEntries.filter(entry => {
+          if (Array.isArray(entry.perfectStages)) {
+            return entry.perfectStages.includes(stageNum);
+          }
+          if (entry.selectionsMap && Array.isArray(entry.selectionsMap[`s${stageNum}`])) {
+            const pickedSet = new Set(entry.selectionsMap[`s${stageNum}`]);
+            return stage.options.every(opt => (pickedSet.has(opt.id) && opt.isTrue) || (!pickedSet.has(opt.id) && !opt.isTrue));
+          }
+          return false;
+        });
 
-      const score = state.totalScore;
-      const tier = getTierInfo(score);
-      const perfectCount = state.roundScores.filter(s => s === 3).length;
-      const now = Date.now();
+        const card = document.createElement("div");
+        card.className = "meme-window";
 
-      const entryData = {
-        id: myEntryId,
-        name: typedName,
-        score: score,
-        perfectCount: perfectCount,
-        tierTitle: tier.title,
-        submittedAt: now
-      };
+        const optionsHtml = stage.options.map((opt, oIdx) => {
+          const rowStyle = opt.isTrue
+            ? "bg-[#ECFDF5] border-2 border-[#111111]"
+            : "bg-[#F9FAFB] border-2 border-[#111111]";
 
-      btnSubmitLeaderboard.disabled = true;
-      btnSubmitLeaderboard.textContent = "登錄中...";
+          const stampHtml = opt.isTrue
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-black bg-[#00E676] text-[#111111] border-2 border-[#111111]">🟢 真實</span>`
+            : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-black bg-[#FF2A55] text-white border-2 border-[#111111]">🔴 虛構</span>`;
 
-      try {
-        if (useCloudLeaderboard && db && currentUser) {
-          const docRef = doc(db, "artifacts", appId, "public", "data", "leaderboard", myEntryId);
-          await setDoc(docRef, entryData);
-        } else {
-          const filtered = leaderboardEntries.filter(item => item.id !== myEntryId);
-          filtered.push(entryData);
-          leaderboardEntries = sortLeaderboard(filtered);
-          saveLocalLeaderboard(leaderboardEntries);
-          renderAllLeaderboards();
-        }
-
-        submitStatusPill.textContent = "✅ 已登錄排行榜";
-        submitStatusPill.className = "text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#A7F3D0] border border-[#1E293B] text-[#1E293B]";
-        btnSubmitLeaderboard.textContent = "更新成績 ✨";
-        showToast(`🏆 已將「${typedName}」的成績登錄到排行榜！`);
-
-        document.getElementById("leaderboard-section").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } catch (err) {
-        console.error("Failed to submit score:", err);
-        const filtered = leaderboardEntries.filter(item => item.id !== myEntryId);
-        filtered.push(entryData);
-        leaderboardEntries = sortLeaderboard(filtered);
-        saveLocalLeaderboard(leaderboardEntries);
-        renderAllLeaderboards();
-        showToast("✅ 已記錄在本機排行榜！");
-      } finally {
-        btnSubmitLeaderboard.disabled = false;
-      }
-    }
-
-    btnSubmitLeaderboard.addEventListener("click", submitScoreToLeaderboard);
-
-    function formatTimeShort(ts) {
-      if (!ts) return "";
-      const d = new Date(ts);
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
-      return `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
-    }
-
-    function buildLeaderboardHTML(entries) {
-      if (!entries || entries.length === 0) {
-        return `
-          <div class="text-center py-8 px-4 rounded-2xl bg-[#FFFDF9] border-2 border-dashed border-slate-300">
-            <div class="text-3xl mb-2">🧸</div>
-            <p class="text-sm font-black text-slate-600">目前還沒有人登錄成績</p>
-            <p class="text-xs font-bold text-slate-400 mt-1">快輸入暱稱搶下第一名皇冠吧！</p>
-          </div>
-        `;
-      }
-
-      return entries.map((item, idx) => {
-        const rank = idx + 1;
-        const isMe = item.id === myEntryId;
-        let medal = `<span class="font-mono-num text-xs font-extrabold text-slate-600">#${rank}</span>`;
-        let rowBg = "bg-white border-[#1E293B]";
-
-        if (rank === 1) {
-          medal = `<span class="text-lg">👑</span>`;
-          rowBg = "bg-[#FEF9C3] border-[#1E293B]";
-        } else if (rank === 2) {
-          medal = `<span class="text-lg">🥈</span>`;
-          rowBg = "bg-[#F1F5F9] border-[#1E293B]";
-        } else if (rank === 3) {
-          medal = `<span class="text-lg">🥉</span>`;
-          rowBg = "bg-[#FFE4E6] border-[#1E293B]";
-        }
-
-        if (isMe) {
-          rowBg += " shadow-[3px_3px_0px_#FB7185]";
-        } else {
-          rowBg += " shadow-[2px_2px_0px_#CBD5E1]";
-        }
-
-        const tierInfo = getTierInfo(item.score || 0);
-
-        return `
-          <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border-2 ${rowBg} transition">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-white border-2 border-[#1E293B] flex items-center justify-center shrink-0">
-                ${medal}
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-black text-sm text-[#1E293B] truncate">${escapeHtml(item.name || "神秘同事")}</span>
-                  ${isMe ? `<span class="shrink-0 text-[10px] font-black px-1.5 py-0.2 rounded-md bg-[#FB7185] border border-[#1E293B] text-white">我</span>` : ""}
-                </div>
-                <div class="flex items-center gap-1.5 mt-1">
-                  <span class="text-[10px] font-black px-2 py-0.5 rounded-md ${tierInfo.pillClass}">
-                    ${escapeHtml(item.tierTitle || tierInfo.title)}
-                  </span>
-                  <span class="text-[10px] text-slate-500 font-bold font-mono-num">${formatTimeShort(item.submittedAt)}</span>
+          return `
+            <div class="p-3 ${rowStyle}">
+              <div class="flex items-start gap-2.5">
+                <span class="shrink-0 w-7 h-7 bg-[#111111] text-[#FFE600] font-mono-code font-black text-xs flex items-center justify-center mt-0.5">
+                  ${letters[oIdx]}
+                </span>
+                <div class="flex-1 space-y-1.5">
+                  <p class="text-xs sm:text-sm font-bold text-[#111111] leading-relaxed">
+                    ${escapeHtml(opt.text)}
+                  </p>
+                  <div>
+                    ${stampHtml}
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="text-right shrink-0">
-              <div class="font-mono-num font-extrabold text-base text-[#1E293B]">
-                ${item.score}<span class="text-xs font-bold text-slate-400"> / 15</span>
+          `;
+        }).join("");
+
+        const winnersBadgesHtml = stageWinners.length > 0
+          ? stageWinners.map(w => {
+              const isMe = state.playerName && w.name === state.playerName;
+              return `<span class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-black border-2 border-[#111111] ${isMe ? "bg-[#0055FF] text-white shadow-[2px_2px_0_#111111]" : "bg-[#FFE600] text-[#111111]"}">
+                ${escapeHtml(w.name)}${isMe ? " (我)" : ""}
+              </span>`;
+            }).join("")
+          : `<span class="text-xs font-bold text-[#6B7280]">暫無人全對</span>`;
+
+        card.innerHTML = `
+          <div class="win98-titlebar">
+            <span class="truncate">${escapeHtml(stage.category)}</span>
+            <span class="font-mono-code bg-[#FFE600] text-[#111111] px-2 py-0.5 text-[11px] border border-[#111111] shrink-0">
+              ${escapeHtml(stage.hint)}
+            </span>
+          </div>
+
+          <div class="p-3.5 sm:p-4 bg-white space-y-3">
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            <div class="bg-[#F3F4F6] border-2 border-[#111111] p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-[#111111]">🏆 本關全對名單</span>
+                <span class="font-mono-code text-[11px] font-black bg-[#111111] text-[#FFE600] px-2 py-0.5">
+                  ${stageWinners.length} 人
+                </span>
               </div>
-              <div class="text-[10px] font-black text-[#059669]">
-                全對 ${item.perfectCount ?? 0} 關
+              <div class="flex flex-wrap gap-1.5">
+                ${winnersBadgesHtml}
               </div>
             </div>
           </div>
         `;
-      }).join("");
+
+        truthRevealList.appendChild(card);
+      });
     }
 
-    function renderAllLeaderboards() {
-      const count = leaderboardEntries.length;
-      introLbCount.textContent = `${count}人`;
-      lbTotalParticipants.textContent = `共 ${count} 位參賽者`;
-      peekLbSubtitle.textContent = count > 0
-        ? `目前共有 ${count} 位同事完成挑戰並登錄成績`
-        : "目前還沒有人登錄成績，快來搶頭香！";
-
-      lbSyncStatus.textContent = useCloudLeaderboard
-        ? "🟢 多人即時雲端連線中"
-        : "🟡 本機瀏覽器排行榜模式";
-
-      const html = buildLeaderboardHTML(leaderboardEntries);
-      leaderboardList.innerHTML = html;
-      peekLbList.innerHTML = html;
-    }
-
-    // Peek Leaderboard Modal Events
-    document.getElementById("btn-peek-leaderboard").addEventListener("click", () => {
-      renderAllLeaderboards();
-      peekLbModal.classList.remove("hidden");
+    // Host Peek Results Modal (Password: 8888)
+    document.getElementById("btn-peek-results").addEventListener("click", () => {
+      hostPeekPasscodeInput.value = "";
+      hostPeekModal.classList.remove("hidden");
+      setTimeout(() => hostPeekPasscodeInput.focus(), 100);
     });
-    document.getElementById("btn-close-peek-lb").addEventListener("click", () => {
-      peekLbModal.classList.add("hidden");
+
+    document.getElementById("btn-cancel-host-peek").addEventListener("click", () => {
+      hostPeekModal.classList.add("hidden");
     });
-    document.getElementById("btn-peek-start").addEventListener("click", () => {
-      peekLbModal.classList.add("hidden");
+
+    document.getElementById("btn-peek-play-instead").addEventListener("click", () => {
+      hostPeekModal.classList.add("hidden");
       startGame();
     });
 
-    // Admin Reset Modal Events
-    function openAdminResetModal() {
+    document.getElementById("btn-confirm-host-peek").addEventListener("click", () => {
+      const code = hostPeekPasscodeInput.value.trim();
+      if (code !== ADMIN_PASSCODE) {
+        showToast("❌ 密碼錯誤！（預設 8888）");
+        hostPeekPasscodeInput.value = "";
+        hostPeekPasscodeInput.focus();
+        return;
+      }
+      hostPeekModal.classList.add("hidden");
+      openFinalRevealScreen(false);
+    });
+
+    // Admin Reset Modal (Password: 8888)
+    document.getElementById("btn-open-admin-reset").addEventListener("click", () => {
       adminPasscodeInput.value = "";
       adminResetModal.classList.remove("hidden");
       setTimeout(() => adminPasscodeInput.focus(), 100);
-    }
+    });
 
-    document.getElementById("btn-open-admin-reset").addEventListener("click", openAdminResetModal);
-    document.getElementById("btn-peek-admin-reset").addEventListener("click", openAdminResetModal);
     document.getElementById("btn-cancel-admin-reset").addEventListener("click", () => {
       adminResetModal.classList.add("hidden");
     });
 
-    document.getElementById("btn-confirm-admin-reset").addEventListener("click", async () => {
+    document.getElementById("btn-confirm-admin-reset").addEventListener("click", () => {
       const code = adminPasscodeInput.value.trim();
       if (code !== ADMIN_PASSCODE) {
-        showToast("❌ 密碼錯誤！（預設密碼為 8888）");
+        showToast("❌ 密碼錯誤！（預設 8888）");
         adminPasscodeInput.value = "";
         adminPasscodeInput.focus();
         return;
       }
-
-      try {
-        if (useCloudLeaderboard && db && currentUser) {
-          const deleteTasks = leaderboardEntries.map(item =>
-            deleteDoc(doc(db, "artifacts", appId, "public", "data", "leaderboard", item.id))
-          );
-          await Promise.all(deleteTasks);
-        }
-        leaderboardEntries = [];
-        saveLocalLeaderboard([]);
-        renderAllLeaderboards();
-        adminResetModal.classList.add("hidden");
-        showToast("🧹 已清空所有排行榜紀錄！");
-      } catch (err) {
-        console.error("Failed to clear leaderboard:", err);
-        showToast("⚠️ 清空時發生錯誤，請稍後再試");
-      }
-    });
-
-    // Copy result text to clipboard (with fallback)
-    document.getElementById("btn-copy-result").addEventListener("click", () => {
-      const tierTitle = certTierBadge.textContent.trim();
-      const perfectCount = state.roundScores.filter(s => s === 3).length;
-      const myRankIdx = leaderboardEntries.findIndex(item => item.id === myEntryId);
-      const rankLine = myRankIdx >= 0 ? `目前排名：第 ${myRankIdx + 1} 名（共 ${leaderboardEntries.length} 人）\n` : "";
-
-      const summaryText = [
-        `🎀【職場版：真真假假大解密】✨`,
-        `挑戰者：${state.playerName}`,
-        `總得分：${state.totalScore} / 15 分（完美全對 ${perfectCount} 關）`,
-        `${rankLine}獲得稱號：${tierTitle}`,
-        `------------------`,
-        `祝福你離職快樂、未來一切順心！🎉`
-      ].join("\n");
-
-      const tempArea = document.createElement("textarea");
-      tempArea.value = summaryText;
-      tempArea.style.position = "fixed";
-      tempArea.style.opacity = "0";
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand("copy");
-        showToast("📋 戰績已複製！快去 LINE 群組貼上吧！");
-      } catch (err) {
-        showToast("⚠️ 複製失敗，請直接手機截圖分享喔！");
-      }
-      document.body.removeChild(tempArea);
+      participantEntries = [];
+      saveLocalEntries([]);
+      updateParticipantCountUI();
+      renderTruthAndStageWinners();
+      adminResetModal.classList.add("hidden");
+      showToast("🧹 已清空作答名單！");
     });
 
     document.getElementById("btn-restart").addEventListener("click", () => {
@@ -1457,89 +1096,6 @@
     });
 
     document.getElementById("btn-start").addEventListener("click", startGame);
-
-    // ==================== CUSTOMIZER MODAL LOGIC ====================
-    function openEditor() {
-      editFarewell.value = gameData.farewellText;
-      editorStagesContainer.innerHTML = "";
-
-      gameData.stages.forEach((stage, sIdx) => {
-        const block = document.createElement("div");
-        block.className = "p-4 rounded-2xl bg-white border-2 border-[#1E293B] space-y-3";
-        block.innerHTML = `
-          <div>
-            <label class="block text-xs font-black text-slate-600 mb-1">第 ${sIdx + 1} 關標題</label>
-            <input type="text" data-s="${sIdx}" class="edit-stage-cat w-full p-2 rounded-lg border-2 border-slate-300 bg-[#FFFDF9] font-bold text-xs text-[#1E293B] focus:outline-none focus:border-[#1E293B]" value="${escapeHtml(stage.category)}" />
-          </div>
-          ${stage.options.map((opt, oIdx) => `
-            <div class="bg-[#FFFDF9] p-2.5 rounded-xl border border-slate-300 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-slate-500">選項 ${oIdx + 1}</span>
-                <label class="inline-flex items-center gap-1.5 text-xs font-black cursor-pointer">
-                  <input type="checkbox" data-s="${sIdx}" data-o="${oIdx}" class="edit-truth-cb accent-[#10B981] w-4 h-4" ${opt.isTrue ? "checked" : ""} />
-                  <span class="text-[#059669]">勾選代表「是真的」</span>
-                </label>
-              </div>
-              <textarea data-s="${sIdx}" data-o="${oIdx}" rows="2" class="edit-opt-text w-full p-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-[#1E293B] focus:outline-none focus:border-[#1E293B]">${escapeHtml(opt.text)}</textarea>
-            </div>
-          `).join("")}
-          <div>
-            <label class="block text-xs font-black text-slate-600 mb-1">揭曉解析吐槽</label>
-            <textarea data-s="${sIdx}" rows="2" class="edit-comm-text w-full p-2 rounded-lg border-2 border-slate-300 bg-[#FFFDF9] text-xs font-bold text-[#1E293B] focus:outline-none focus:border-[#1E293B]">${escapeHtml(stage.commentary)}</textarea>
-          </div>
-        `;
-        editorStagesContainer.appendChild(block);
-      });
-
-      editorModal.classList.remove("hidden");
-    }
-
-    document.getElementById("btn-open-editor").addEventListener("click", openEditor);
-    document.getElementById("btn-close-editor").addEventListener("click", () => editorModal.classList.add("hidden"));
-
-    document.getElementById("btn-save-editor").addEventListener("click", () => {
-      gameData.farewellText = editFarewell.value.trim() || DEFAULT_GAME_DATA.farewellText;
-
-      document.querySelectorAll(".edit-stage-cat").forEach(el => {
-        const s = Number(el.dataset.s);
-        gameData.stages[s].category = el.value.trim();
-      });
-
-      document.querySelectorAll(".edit-opt-text").forEach(el => {
-        const s = Number(el.dataset.s);
-        const o = Number(el.dataset.o);
-        gameData.stages[s].options[o].text = el.value.trim();
-      });
-
-      document.querySelectorAll(".edit-truth-cb").forEach(el => {
-        const s = Number(el.dataset.s);
-        const o = Number(el.dataset.o);
-        gameData.stages[s].options[o].isTrue = el.checked;
-      });
-
-      document.querySelectorAll(".edit-comm-text").forEach(el => {
-        const s = Number(el.dataset.s);
-        gameData.stages[s].commentary = el.value.trim();
-      });
-
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameData));
-      } catch (e) {
-        console.warn("Could not save to localStorage:", e);
-      }
-
-      editorModal.classList.add("hidden");
-      showToast("✅ 已儲存自訂題目！點擊開始挑戰即可遊玩");
-    });
-
-    document.getElementById("btn-reset-default").addEventListener("click", () => {
-      gameData = cloneData(DEFAULT_GAME_DATA);
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
-      openEditor();
-      showToast("🔄 已恢復為預設題庫");
-    });
 
     function escapeHtml(str) {
       return String(str)
@@ -1549,8 +1105,8 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Initialize real-time leaderboard on load
-    initLeaderboardSync();
+    // Initialize
+    updateParticipantCountUI();
   </script>
 </body>
 </html>
